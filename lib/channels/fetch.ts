@@ -10,7 +10,8 @@ type Item = Record<string, unknown>;
 
 const env = (k: string) => process.env[k]?.trim() || undefined;
 const startUrls = (targets: Target[]) => ({ startUrls: targets.map((t) => ({ url: t.url })) });
-const about = (i: Item) => (i.aboutChannelInfo ?? {}) as Item;
+/** The YouTube channel: asked for no videos, the actor returns it as the item itself, else inside each video. */
+const about = (i: Item) => (i.aboutChannelInfo ?? i) as Item;
 const author = (i: Item) => (i.authorMeta ?? {}) as Item;
 
 /**
@@ -38,7 +39,7 @@ const ACTORS: Record<Network, { actor: string; usd: number; input: (t: Target[])
     // Zero videos: only the channel itself.
     input: (t) => ({ ...startUrls(t), maxResults: 0, maxResultsShorts: 0, maxResultStreams: 0 }),
     names: (i) => [i.input, i.url, about(i).inputChannelUrl, about(i).channelUrl],
-    followers: (i) => about(i).numberOfSubscribers ?? i.numberOfSubscribers,
+    followers: (i) => about(i).numberOfSubscribers,
   },
   facebook: {
     actor: "apify~facebook-pages-scraper",

@@ -77,13 +77,13 @@ describe("readFollowers", () => {
     expect(r.get("3")).toEqual({ error: "failed" });
     expect(r.get("4")).toEqual({ followers: 0 });
   });
-  // Shapes from the actors' own documentation.
+  // Shapes as the actors really answer (checked December 2026).
   it("reads Instagram, YouTube and Facebook", async () => {
     vi.stubEnv("APIFY_API_TOKEN", "x");
     mock([{ inputUrl: "https://www.instagram.com/nasa", username: "nasa", followersCount: 963 }]);
     expect((await readFollowers("instagram", [target("1", "instagram.com/NASA")])).get("1")).toEqual({ followers: 963 });
     mock([
-      { input: "https://www.youtube.com/@Apify", aboutChannelInfo: { numberOfSubscribers: 8390, channelId: "UCTgwcoeGGKmZ3zzCXN2qo_A" } },
+      { inputChannelUrl: "https://www.youtube.com/@Apify", channelUrl: "https://www.youtube.com/channel/UCTgwcoeGGKmZ3zzCXN2qo_A", channelId: "UCTgwcoeGGKmZ3zzCXN2qo_A", numberOfSubscribers: 8390 },
       { url: "https://www.youtube.com/@somechannel", input: "somechannel", error: "CHANNEL_DOES_NOT_EXIST" },
     ]);
     const yt = await readFollowers("youtube", [target("1", "youtube.com/@apify"), target("2", "youtube.com/@somechannel"), target("3", "youtube.com/channel/UCTgwcoeGGKmZ3zzCXN2qo_A")]);
