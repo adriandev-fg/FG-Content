@@ -4,9 +4,9 @@ import { localeTag, type Locale } from "./i18n/config";
 
 export const isoDay = (d: Date) => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
 
-/** Today in Warsaw, where the team works. */
-export function today(): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+/** Today (or the day of `at`) in Warsaw, where the team works. */
+export function today(at = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit" }).format(at);
 }
 
 export function addDays(day: string, n: number): string {

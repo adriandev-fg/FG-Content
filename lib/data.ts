@@ -1,6 +1,7 @@
 import "server-only";
 import type { Viewer } from "./auth";
 import { db } from "./supabase/admin";
+import { NETWORKS, type Channel, type Stat } from "./channels/channels";
 import { clientCanSee } from "./content/status";
 import { isFormat, isPlatform, isStatus, type Business, type Comment, type ContentItem, type ContentRow, type Format, type Platform, type Status } from "./content/types";
 
@@ -110,4 +111,35 @@ export async function listProfiles(businessId?: string): Promise<Profile[]> {
   if (businessId) q = q.eq("business_id", businessId);
   const { data } = await q;
   return (data ?? []) as Profile[];
+}
+
+const CHANNEL_COLUMNS = "id, business_id, network, handle, url, followers, counted_on, checked_at, last_error";
+
+/**
+ * Social profiles with their history since `from`. A client gets only their own business's. Null when
+ * the tables don't exist yet (migration 0002 not run), so the page can say so instead of crashing.
+ */
+export async function listChannels(viewer: Viewer, f: { businessId?: string; from: string }): Promise<{ channel: Channel; stats: Stat[] }[] | null> {
+  const businessId = viewer.role === "client" ? viewer.businessId! : f.businessId;
+  let q = db().from("fgc_channels").select(CHANNEL_COLUMNS);
+  if (businessId) q = q.eq("business_id", businessId);
+  const { data, error } = await q.order("created_at", { ascending: true });
+  if (error) {
+    if (error.code === "42P01" || error.code === "PGRST205") return null;
+    throw new Error(`listChannels: ${error.message}`);
+  }
+  const channels = (data ?? []) as Channel[];
+  channels.sort((a, b) => NETWORKS.indexOf(a.network) - NETWORKS.indexOf(b.network));
+  const stats = new Map<string, Stat[]>(channels.map((c) => [c.id, []]));
+  // Supabase returns at most 1000 rows a request: read the history page by page, 50 profiles at a time.
+  for (let i = 0; i < channels.length; i += 50) {
+    const ids = channels.slice(i, i + 50).map((c) => c.id);
+    for (let at = 0; ; at += 1000) {
+      const { data: rows, error: e } = await db().from("fgc_channel_stats").select("channel_id, day, followers").in("channel_id", ids).gte("day", f.from).order("day").order("channel_id").range(at, at + 999);
+      if (e) throw new Error(`listChannels: ${e.message}`);
+      for (const r of (rows ?? []) as Stat[]) stats.get(r.channel_id)?.push(r);
+      if ((rows ?? []).length < 1000) break;
+    }
+  }
+  return channels.map((channel) => ({ channel, stats: stats.get(channel.id) ?? [] }));
 }

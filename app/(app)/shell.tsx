@@ -9,7 +9,7 @@ import { Icon, type IconName } from "@/app/_ui/icons";
 import { LanguageSwitch } from "@/app/_ui/language-switch";
 import { useI18n } from "@/lib/i18n/client";
 
-type Item = { href: string; key: "overview" | "content" | "calendar" | "businesses" | "users" | "account"; icon: IconName; badge?: number };
+type Item = { href: string; key: "overview" | "content" | "calendar" | "profiles" | "businesses" | "users" | "account"; icon: IconName; badge?: number };
 
 /**
  * Desktop: a neutral sidebar with the red logo field on top (the only red in the panel), the sections and the
@@ -25,6 +25,7 @@ export function Shell({ role, name, businessName, attention, children }: { role:
     { href: "/", key: "overview", icon: "overview" },
     { href: "/content", key: "content", icon: "content", badge: attention },
     { href: "/calendar", key: "calendar", icon: "calendar" },
+    { href: "/profiles", key: "profiles", icon: "growth" },
     ...(role === "admin"
       ? ([
           { href: "/businesses", key: "businesses", icon: "businesses" },

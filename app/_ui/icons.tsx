@@ -13,6 +13,7 @@ const PATHS = {
   out: "M15 4h4v16h-4M10 17l5-5-5-5M15 12H3",
   chevronL: "M15 18l-6-6 6-6",
   chevronR: "M9 18l6-6-6-6",
+  growth: "M4 19h16M5 15l5-5 4 3 6-7M15 6h5v5",
   undo: "M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3",
   redo: "M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3",
   bullets: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
