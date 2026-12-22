@@ -1,56 +1,55 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   FG Content tokens. Defined once; never hardcode a hex inside a component.
+   Bravio panel tokens. Defined once; never hardcode a hex inside a component.
 
-   The Fast Growth brand (fastgrowthai.com v6): cool paper ground, the logo's
-   ink for text, the logo's orange as the only accent, Archivo for everything.
-   The app adds what a work tool needs: a green for "approved", a blue for
-   "waiting for client", a red for errors. Each is used only for status.
+   The Bravio brand book, direction 2 "Pomidor" (the /v1-1 website): white ground, black text, tomato
+   red, pink and blush, square corners, Archivo in two widths (expanded for headlines and the logo,
+   normal for text). The book's rule for dashboards: red also means error, so tomato (`brand`) is only
+   for the logo fields and the sign-in poster. Inside the panel the accent is pink with black text.
+   Green, blue and the darker `bad` red are not brand colors: status and errors only.
 
-   Contrast (WCAG, on ground #f7f6f3): fg 17.1, fg-muted 7.9, fg-dim 5.9,
-   accent-ink 5.3, good 5.9, info 6.4. Accent #e8502a is 3.5: large text and
-   UI marks only, never body text. On deep: on-deep 16.9, on-deep-muted 7.3.
+   Contrast (WCAG) on white: fg 18.3, fg-dim 6.5, good 6.4, info 7.1, bad 7.9. White on brand 4.8.
+   Pink on white is 1.4: a fill behind black text, never text or the only sign of a state.
 --------------------------------------------------------------------------- */
 @theme {
-  --color-ground: #f7f6f3;
-  --color-sunk: #eeece7;
+  --color-brand: #d9301a;
+  --color-pink: #ffc9d6;
+  --color-blush: #ffe4eb;
+
+  --color-ground: #ffffff;
+  --color-sunk: var(--color-blush);
   --color-raised: #ffffff;
-  --color-deep: #16130f;
-  --color-deep-raised: #25201a;
 
-  --color-fg: #16130f;
-  --color-fg-muted: #514c45;
-  --color-fg-dim: #645f57;
+  --color-fg: #191412;
+  --color-fg-muted: #4a4442;
+  --color-fg-dim: #635d5a;
 
-  --color-line: #e0ddd6;
-  --color-line-bright: #c9c4ba;
-  --color-line-deep: #353029;
-
-  --color-accent: #e8502a;
-  --color-accent-ink: #b8391a;
-  --color-accent-soft: #fbe6df;
-  --color-accent-deep: #a83518;
-
-  --color-on-deep: #f7f4ef;
-  --color-on-deep-muted: #a9a196;
+  --color-line: #cfcbca;
+  --color-line-bright: #8c8582;
 
   --color-good: #2f6b3a;
   --color-good-soft: #e2eee0;
   --color-info: #2b5a86;
   --color-info-soft: #e1eaf3;
-  --color-bad: #b42318;
-  --color-bad-soft: #fbe4e1;
+  --color-bad: #a3102a;
+  --color-bad-soft: #fdeeee;
 
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --text-page: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
-  --text-page--line-height: 1.05;
-  --text-page--letter-spacing: -0.03em;
-  --text-stat: 2.25rem;
+  --text-page: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --text-page--line-height: 1.04;
+  --text-page--letter-spacing: -0.02em;
+  --text-stat: clamp(2.5rem, 2rem + 1.6vw, 3.5rem);
   --text-stat--line-height: 1;
-  --text-stat--letter-spacing: -0.03em;
+  --text-stat--letter-spacing: -0.02em;
+}
+
+/* Expanded Archivo: headlines, big numbers and the logo. */
+@utility font-display {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 html {
@@ -61,17 +60,27 @@ body {
   background: var(--color-ground);
   color: var(--color-fg);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01";
+  accent-color: var(--color-fg);
 }
 
 ::selection {
-  background: var(--color-accent-soft);
+  background: var(--color-pink);
   color: var(--color-fg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 3px solid var(--color-fg);
   outline-offset: 2px;
+}
+/* Fields already darken their border: one frame, not two. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline-width: 2px;
+  outline-offset: -1px;
+}
+.on-brand :focus-visible {
+  outline-color: var(--color-raised);
 }
 
 .tabular {
@@ -90,7 +99,8 @@ body {
 }
 .script-body h2,
 .script-body h3 {
-  font-weight: 750;
+  font-stretch: 125%;
+  font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1.25;
 }
@@ -100,10 +110,7 @@ body {
 }
 /* Section labels in the templates (Hook, Script, Caption, Slide 2...). */
 .script-body h3 {
-  font-size: 0.8125rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-accent-ink);
+  font-size: 1.0625rem;
   margin-top: 1.75em;
   padding-top: 1em;
   border-top: 1px solid var(--color-line);
@@ -126,12 +133,12 @@ body {
   margin-top: 0.25em;
 }
 .script-body blockquote {
-  border-left: 3px solid var(--color-line-bright);
+  border-left: 4px solid var(--color-pink);
   padding-left: 1em;
   color: var(--color-fg-muted);
 }
 .script-body a {
-  color: var(--color-accent-ink);
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -152,14 +159,14 @@ body {
 
 /* Comment highlights: a marker stroke, like the client used a highlighter pen. */
 .comment-mark {
-  background: color-mix(in oklab, var(--color-accent) 18%, transparent);
-  border-bottom: 2px solid color-mix(in oklab, var(--color-accent) 55%, transparent);
+  background: var(--color-blush);
+  border-bottom: 2px solid var(--color-line-bright);
   cursor: pointer;
   transition: background-color 120ms ease;
 }
 .comment-mark.is-active {
-  background: color-mix(in oklab, var(--color-accent) 34%, transparent);
-  border-bottom-color: var(--color-accent);
+  background: var(--color-pink);
+  border-bottom-color: var(--color-fg);
 }
 
 @media (prefers-reduced-motion: reduce) {

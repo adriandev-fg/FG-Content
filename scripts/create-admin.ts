@@ -1,5 +1,5 @@
 /**
- * Gives an email admin access to FG Content: every business, every user.
+ * Gives an email admin access to Bravio panel: every business, every user.
  *   npm run admin -- you@example.com [password] [name]
  * An email that already has a login on the Supabase project (say, a Meristoll admin) keeps its
  * password; a new one needs a password of at least 8 characters. Uses the secret key from .env.
@@ -47,4 +47,4 @@ if (error) {
   if (/fgc_profiles/.test(error.message)) console.error("Has supabase/migrations/0001_fg_content.sql been run in the Supabase SQL editor?");
   process.exit(1);
 }
-console.log(`${target} is now an FG Content admin.`);
+console.log(`${target} is now a Bravio panel admin.`);

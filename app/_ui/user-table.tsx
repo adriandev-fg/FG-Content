@@ -20,7 +20,7 @@ export function UserTable({ users, me }: { users: UserRow[]; me: string }) {
   return (
     <div className="grid gap-2">
       {message && (
-        <p role="status" className={`rounded-lg px-3 py-2 text-sm ${message.bad ? "bg-bad-soft text-bad" : "bg-good-soft text-good"}`}>
+        <p role="status" className={`px-3 py-2 text-sm ${message.bad ? "bg-bad-soft text-bad" : "bg-good-soft text-good"}`}>
           {message.text}
         </p>
       )}
@@ -33,14 +33,14 @@ export function UserTable({ users, me }: { users: UserRow[]; me: string }) {
               </span>
               {u.name && <span className="truncate text-[13px] text-fg-dim">{u.email}</span>}
             </div>
-            <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-xs font-semibold ${u.role === "admin" ? "bg-fg text-ground" : "bg-sunk text-fg-muted"}`}>
+            <span className={`inline-flex h-6 items-center px-2.5 text-xs font-semibold ${u.role === "admin" ? "bg-fg text-ground" : "bg-sunk text-fg-muted"}`}>
               {u.role === "admin" ? t.users.admin : (u.business_name ?? t.users.client)}
             </span>
             <span className="tabular hidden text-[13px] text-fg-dim md:inline">{fmtDateTime(u.created_at, locale)}</span>
             <span className="flex gap-1">
               <button
                 type="button"
-                className="h-9 rounded-lg px-2.5 text-[13px] font-semibold text-fg-muted hover:bg-sunk hover:text-fg"
+                className="h-9 px-2.5 text-[13px] font-semibold text-fg-muted hover:bg-sunk hover:text-fg"
                 onClick={() => {
                   const pw = window.prompt(fill(t.users.resetPrompt, { name: who(u) }));
                   if (!pw) return;
@@ -55,7 +55,7 @@ export function UserTable({ users, me }: { users: UserRow[]; me: string }) {
               {u.user_id !== me && (
                 <button
                   type="button"
-                  className="h-9 rounded-lg px-2.5 text-[13px] font-semibold text-bad hover:bg-bad-soft"
+                  className="h-9 px-2.5 text-[13px] font-semibold text-bad hover:bg-bad-soft"
                   onClick={() => {
                     if (!window.confirm(fill(t.users.removeConfirm, { name: who(u) }))) return;
                     start(async () => {

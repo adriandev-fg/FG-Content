@@ -21,7 +21,7 @@ export default async function UsersPage() {
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_400px]">
         <UserTable users={profiles.map((p) => ({ ...p, business_name: p.business_id ? (names.get(p.business_id) ?? null) : null }))} me={viewer.id} />
         <section className={`${card} p-5 sm:p-6`}>
-          <h2 className="mb-4 text-lg font-[800] tracking-tight">{t.users.new}</h2>
+          <h2 className="mb-4 font-display text-lg">{t.users.new}</h2>
           <UserForm businesses={businesses.filter((b) => !b.archived_at).map((b) => ({ id: b.id, name: b.name }))} />
         </section>
       </div>

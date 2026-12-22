@@ -59,7 +59,7 @@ export function FloatingCommentButton({ floating, label, onClick }: { floating: 
   return (
     <button
       type="button"
-      className={`absolute z-10 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-lg bg-fg px-3 py-2 text-[13px] font-bold whitespace-nowrap text-ground shadow-lg transition hover:bg-accent-deep ${floating.below ? "translate-y-2" : "-translate-y-[calc(100%+8px)]"}`}
+      className={`absolute z-10 inline-flex -translate-x-1/2 items-center gap-1.5 bg-fg px-3 py-2 text-[13px] font-bold whitespace-nowrap text-ground transition hover:bg-pink hover:text-fg ${floating.below ? "translate-y-2" : "-translate-y-[calc(100%+8px)]"}`}
       style={{ left: floating.x, top: floating.y }}
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}

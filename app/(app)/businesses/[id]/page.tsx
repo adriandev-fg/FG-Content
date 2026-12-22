@@ -42,7 +42,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
             <Link href={`/calendar?business=${id}`} className={btn.outline}>
               <Icon name="calendar" size={16} /> {t.businesses.calendarLink}
             </Link>
-            <Link href={`/content/new?business=${id}`} className={btn.accent}>
+            <Link href={`/content/new?business=${id}`} className={btn.primary}>
               <Icon name="plus" size={16} /> {t.content.newContent}
             </Link>
           </>
@@ -51,7 +51,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
       <div className="grid items-start gap-8 lg:grid-cols-2">
         <section className="grid gap-3">
           <div>
-            <h2 className="text-lg font-[800] tracking-tight">{t.businesses.logins}</h2>
+            <h2 className="font-display text-lg">{t.businesses.logins}</h2>
             <p className="text-[13px] text-fg-dim">{t.businesses.loginsHint}</p>
           </div>
           <UserTable users={profiles.map((p) => ({ ...p, business_name: business.name }))} me={viewer.id} />

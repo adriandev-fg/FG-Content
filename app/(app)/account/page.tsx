@@ -28,7 +28,7 @@ export default async function AccountPage() {
           </div>
         </section>
         <section className={`${card} p-5 sm:p-6`}>
-          <h2 className="mb-4 text-lg font-[800] tracking-tight">{t.account.changePassword}</h2>
+          <h2 className="mb-4 font-display text-lg">{t.account.changePassword}</h2>
           <PasswordForm />
         </section>
       </div>

@@ -51,26 +51,26 @@ export default async function Overview() {
         intro={isAdmin ? t.overview.introAdmin : t.overview.introClient}
         actions={
           isAdmin && (
-            <Link href="/content/new" className={btn.accent}>
+            <Link href="/content/new" className={btn.primary}>
               <Icon name="plus" size={16} /> {t.overview.newContent}
             </Link>
           )
         }
       />
 
-      <div className={`grid grid-cols-2 gap-3 ${isAdmin ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+      <div className={`grid grid-cols-2 border-t border-l border-line ${isAdmin ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         {tiles.map((tile) => (
-          <Link key={tile.label} href={tile.href} className={`${card} group grid gap-3 p-4 transition hover:border-fg sm:p-5`}>
-            <span className="text-[13px] font-semibold text-fg-muted">{tile.label}</span>
-            <span className={`tabular font-display text-stat font-[800] ${tile.hot && tile.n > 0 ? "text-accent-ink" : ""}`}>{tile.n}</span>
-            <span className="text-xs text-fg-dim">{tile.hint}</span>
+          <Link key={tile.label} href={tile.href} className={`grid content-between gap-3 border-r border-b border-line p-4 transition last:odd:col-span-2 sm:p-6 lg:min-h-48 lg:last:odd:col-span-1 ${tile.hot && tile.n > 0 ? "bg-pink hover:bg-sunk" : "hover:bg-sunk"}`}>
+            <span className="text-[15px] font-bold">{tile.label}</span>
+            <span className={"tabular font-display text-stat"}>{tile.n}</span>
+            <span className="text-[13px] text-fg-muted">{tile.hint}</span>
           </Link>
         ))}
       </div>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-2">
+      <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-2">
         <section>
-          <h2 className="mb-3 text-xs font-bold tracking-[0.08em] text-fg-dim uppercase">{t.overview.attention}</h2>
+          <h2 className="mb-3 font-display text-lg">{t.overview.attention}</h2>
           {attention.length === 0 ? (
             <p className={`${card} px-5 py-8 text-center text-sm text-fg-muted`}>{t.overview.noAttention}</p>
           ) : (
@@ -82,7 +82,7 @@ export default async function Overview() {
           )}
         </section>
         <section>
-          <h2 className="mb-3 text-xs font-bold tracking-[0.08em] text-fg-dim uppercase">{t.overview.upcoming}</h2>
+          <h2 className="mb-3 font-display text-lg">{t.overview.upcoming}</h2>
           {upcoming.length === 0 ? (
             <p className={`${card} px-5 py-8 text-center text-sm text-fg-muted`}>{t.overview.noUpcoming}</p>
           ) : (
@@ -101,27 +101,27 @@ export default async function Overview() {
 function Row({ row, t, locale, isAdmin, action, dated }: { row: ContentRow; t: Dict; locale: Locale; isAdmin: boolean; action?: string; dated?: boolean }) {
   return (
     <li>
-      <Link href={`/content/${row.id}`} className="group flex items-center gap-4 px-4 py-3 transition hover:bg-ground">
+      <Link href={`/content/${row.id}`} className="group flex items-center gap-4 px-4 py-3 transition hover:bg-sunk">
         {dated && row.publish_on && (
           <span className="tabular grid w-11 shrink-0 text-center leading-none">
             <span className="text-[11px] font-bold text-fg-dim uppercase">{fmtDay(row.publish_on, locale, { weekday: "short" })}</span>
-            <span className="mt-1 text-xl font-[800]">{fmtDay(row.publish_on, locale, { day: "numeric" })}</span>
+            <span className="mt-1 font-display text-xl">{fmtDay(row.publish_on, locale, { day: "numeric" })}</span>
           </span>
         )}
         <span className="grid min-w-0 flex-1 gap-1">
-          <span className="truncate font-semibold group-hover:text-accent-ink">{row.title}</span>
+          <span className="truncate font-semibold group-hover:underline group-hover:decoration-2 underline-offset-4">{row.title}</span>
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-fg-muted">
             {isAdmin && <span className="truncate">{row.business_name}</span>}
             <FormatTag format={row.format} t={t} />
             <Platforms platforms={row.platforms} t={t} />
             {row.open_comments > 0 && (
-              <span className="inline-flex items-center gap-1 font-semibold text-accent-ink">
+              <span className="inline-flex items-center gap-1 bg-pink px-1.5 py-0.5 text-fg font-semibold">
                 <Icon name="chat" size={13} /> {row.open_comments}
               </span>
             )}
           </span>
         </span>
-        {action ? <span className="hidden text-[13px] font-semibold text-accent-ink sm:inline">{action} →</span> : <StatusBadge status={row.status} t={t} client={!isAdmin} />}
+        {action ? <span className="hidden text-[13px] font-semibold underline decoration-2 underline-offset-4 sm:inline">{action} →</span> : <StatusBadge status={row.status} t={t} client={!isAdmin} />}
       </Link>
     </li>
   );

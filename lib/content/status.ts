@@ -12,18 +12,18 @@ export const STATUS_ORDER: readonly Status[] = ["changes_requested", "in_review"
 
 /** Tailwind classes per status (tokens from globals.css). */
 export const STATUS_TONE: Record<Status, string> = {
-  draft: "bg-sunk text-fg-muted",
+  draft: "bg-raised text-fg-muted ring-1 ring-line-bright ring-inset",
   in_review: "bg-info-soft text-info",
-  changes_requested: "bg-accent-soft text-accent-ink",
+  changes_requested: "bg-pink text-fg",
   approved: "bg-good-soft text-good",
   published: "bg-fg text-ground",
 };
 
-/** Calendar dots and bars. */
+/** Small squares in the calendar legend. Light ones carry an outline, so they show on white. */
 export const STATUS_DOT: Record<Status, string> = {
-  draft: "bg-line-bright",
+  draft: "bg-raised ring-1 ring-line-bright ring-inset",
   in_review: "bg-info",
-  changes_requested: "bg-accent",
+  changes_requested: "bg-pink ring-1 ring-fg ring-inset",
   approved: "bg-good",
   published: "bg-fg",
 };

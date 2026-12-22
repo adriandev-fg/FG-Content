@@ -77,7 +77,7 @@ export function ContentReview({ item, comments, preview, meta }: { item: Content
         </button>
       )}
       {item.status !== "approved" && (
-        <button type="button" className={btn.accent} disabled={pending} onClick={() => decide("approved")}>
+        <button type="button" className={btn.primary} disabled={pending} onClick={() => decide("approved")}>
           <Icon name="check" size={16} />
           {pending ? t.common.saving : t.review.approve}
         </button>
@@ -88,7 +88,7 @@ export function ContentReview({ item, comments, preview, meta }: { item: Content
 
   return (
     <div className="grid gap-5">
-      {preview && <p className="rounded-lg bg-info-soft px-4 py-2.5 text-sm text-info">{t.review.previewNote}</p>}
+      {preview && <p className="bg-info-soft px-4 py-2.5 text-sm text-info">{t.review.previewNote}</p>}
       <div className={`${card} flex flex-wrap items-center justify-between gap-3 px-4 py-3 lg:sticky lg:top-4 lg:z-10`}>
         <div className="grid min-w-0 flex-1 basis-80 gap-1">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -104,7 +104,7 @@ export function ContentReview({ item, comments, preview, meta }: { item: Content
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="grid min-w-0 gap-5">
           <div ref={paperRef} className={`${card} relative min-w-0 p-5 sm:p-8`} onMouseUp={selection.read} onKeyUp={selection.read}>
-            <h1 className="font-display text-[1.625rem] leading-tight font-[800] tracking-[-0.02em] break-words sm:text-[2rem]">{item.title}</h1>
+            <h1 className="font-display text-2xl leading-tight break-words sm:text-[1.875rem]">{item.title}</h1>
             {item.published_url && (
               <a href={item.published_url} target="_blank" rel="noreferrer" className={`${btn.link} mt-2 inline-flex items-center gap-1 text-sm`}>
                 <Icon name="external" size={14} /> {t.review.viewLive}
@@ -189,9 +189,9 @@ export function ContentReview({ item, comments, preview, meta }: { item: Content
         <>
           <div className="h-16 lg:hidden" aria-hidden />
           <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 flex items-center gap-2 border-t border-line bg-raised/95 px-4 py-2.5 backdrop-blur lg:hidden">
-            <a href="#comments" aria-label={t.comments.heading} className="mr-auto inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg text-sm font-semibold text-fg-muted">
+            <a href="#comments" aria-label={t.comments.heading} className="mr-auto inline-flex h-11 min-w-11 items-center justify-center gap-1.5 text-sm font-semibold text-fg-muted">
               <Icon name="chat" size={20} />
-              {openThreads > 0 && <span className="tabular grid h-5 min-w-5 place-items-center rounded-full bg-accent-soft px-1.5 text-xs text-accent-ink">{openThreads}</span>}
+              {openThreads > 0 && <span className="tabular grid h-5 min-w-5 place-items-center bg-pink px-1.5 text-xs text-fg">{openThreads}</span>}
             </a>
             {actions}
           </div>
@@ -212,7 +212,7 @@ export function LinkList({ links }: { links: { label: string; url: string }[] })
       <ul className="grid gap-1">
         {links.map((l, i) => (
           <li key={i}>
-            <a href={l.url} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold break-all text-accent-ink underline-offset-2 hover:underline">
+            <a href={l.url} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold break-all underline decoration-2 underline-offset-4">
               <Icon name="external" size={14} />
               {l.label || new URL(l.url).hostname}
             </a>
@@ -249,7 +249,7 @@ function RequestChangesDialog({ open, loading, error, onSubmit, onCancel }: { op
       onClick={(e) => {
         if (e.target === ref.current) onCancel();
       }}
-      className="fixed top-1/2 left-1/2 m-0 w-[92vw] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border-0 bg-raised p-0 text-fg shadow-2xl backdrop:bg-deep/40"
+      className="fixed top-1/2 left-1/2 m-0 w-[92vw] max-w-lg -translate-x-1/2 -translate-y-1/2 border-2 border-fg bg-raised p-0 text-fg backdrop:bg-fg/40"
     >
       <form
         onSubmit={(e) => {
@@ -258,7 +258,7 @@ function RequestChangesDialog({ open, loading, error, onSubmit, onCancel }: { op
         }}
         className="grid gap-3 p-6"
       >
-        <h2 id="changes-title" className="font-display text-xl font-[800] tracking-tight">
+        <h2 id="changes-title" className="font-display text-xl">
           {t.review.dialogTitle}
         </h2>
         <p className="text-sm text-fg-muted">{t.review.dialogIntro}</p>
@@ -270,7 +270,7 @@ function RequestChangesDialog({ open, loading, error, onSubmit, onCancel }: { op
           maxLength={4000}
           placeholder={t.review.dialogPlaceholder}
           aria-label={t.review.dialogTitle}
-          className="min-h-32 w-full resize-y rounded-lg border border-line-bright bg-raised px-3 py-2 text-[15px] outline-none focus:border-fg focus:ring-4 focus:ring-accent/15"
+          className="min-h-32 w-full resize-y border border-line-bright bg-raised px-3 py-2 text-[15px] outline-none focus:border-fg focus:ring-1 focus:ring-fg"
         />
         {error && <p className="text-sm text-bad">{error}</p>}
         <div className="flex flex-wrap justify-end gap-2">

@@ -28,7 +28,7 @@ export function Filters({ filters }: { filters: FilterDef[] }) {
           <select
             value={params.get(f.name) ?? ""}
             onChange={(e) => set(f.name, e.target.value)}
-            className={`h-11 max-w-56 rounded-lg border bg-raised px-2.5 text-[13px] font-semibold sm:h-10 ${params.get(f.name) ? "border-fg" : "border-line-bright"}`}
+            className={`h-11 max-w-56 border bg-raised px-2.5 text-[13px] font-semibold sm:h-10 ${params.get(f.name) ? "border-fg" : "border-line-bright"}`}
           >
             <option value="">{f.allLabel}</option>
             {f.options.map((o) => (
@@ -40,7 +40,7 @@ export function Filters({ filters }: { filters: FilterDef[] }) {
         </label>
       ))}
       {active && (
-        <button type="button" onClick={() => start(() => router.replace(pathname, { scroll: false }))} className="h-11 px-2 text-[13px] font-semibold text-accent-ink hover:underline sm:h-10">
+        <button type="button" onClick={() => start(() => router.replace(pathname, { scroll: false }))} className="h-11 px-2 text-[13px] font-semibold underline decoration-2 underline-offset-4 sm:h-10">
           {t.content.clearFilters}
         </button>
       )}

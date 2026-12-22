@@ -1,6 +1,8 @@
-# FG Content
+# Bravio panel
 
-A portal where the Fast Growth team writes scripts for reels, posts, carousels and stories (Instagram, TikTok, Facebook) and each client reviews them: highlight words to comment, ask for changes, approve. Plus a publishing calendar. English by default, Polish with the switch.
+(Called FG Content until December 2026; the repo, the Vercel project, the `fgc_` tables and the `fgc_lang` cookie keep the old name.)
+
+A portal where the Bravio team writes scripts for reels, posts, carousels and stories (Instagram, TikTok, Facebook) and each client reviews them: highlight words to comment, ask for changes, approve. Plus a publishing calendar. English by default, Polish with the switch.
 
 Next.js 16 (App Router, `proxy.ts` instead of middleware) + Supabase (auth + Postgres) + Tiptap + Tailwind v4. Repo `adriandev-fg/FG-Content`, deployed on Vercel (team Fast Growth).
 
@@ -14,13 +16,13 @@ Next.js 16 (App Router, `proxy.ts` instead of middleware) + Supabase (auth + Pos
 
 ## Layout
 
-- `app/(app)/`: signed-in pages with the shell (`shell.tsx`: dark sidebar on desktop, bottom tabs on a phone). Overview `/`, Content `/content` (+ `/content/new`, `/content/[id]`), Calendar `/calendar`, Businesses `/businesses` (+ `[id]`), Users `/users`, Account `/account`.
+- `app/(app)/`: signed-in pages with the shell (`shell.tsx`: blush sidebar with the red logo field on desktop, red logo bar and bottom tabs on a phone). Overview `/`, Content `/content` (+ `/content/new`, `/content/[id]`), Calendar `/calendar`, Businesses `/businesses` (+ `[id]`), Users `/users`, Account `/account`.
 - `/content/[id]`: the team gets `editor.tsx` (Tiptap, details, links to graphics, status buttons; explicit save, Cmd/Ctrl+S, stale-tab protection via `updated_at`); a client gets `review.tsx` (read-only, select text → Comment, Approve / Ask for changes). An admin can preview the client's view with `?view=client`.
 - Comment threads are anchored by quote + context in the plain text (`lib/content/anchor.ts`, `doc-text.ts`), so they survive edits; ported from Meristoll's blog review. Highlights: `lib/content/extensions.ts`, `app/_ui/review/`.
 - Statuses (`lib/content/status.ts`, tested): draft (team only) → in_review → approved → published, with changes_requested whenever the client comments or asks for changes. New text on an approved piece sends it back to the client.
 - Content templates per format (Hook / Script / Caption / Hashtags, carousel slides...) live in the copy files (`templates`).
 - i18n: `lib/i18n/en.ts` defines the shape, `pl.ts` must match (typecheck fails otherwise). Language = `fgc_lang` cookie (set at sign-in from the profile and by the switch), default English. Server: `getI18n()`; client components: `useI18n()`.
-- Design: Fast Growth brand tokens in `app/globals.css` (paper ground, ink, one orange accent, Archivo). Never hardcode a hex in a component. Status colours only for status.
+- Design: the Bravio brand book, direction 2 "Pomidor", as on the `/v1-1` website (`../FG website/clients/bravio`). Tokens in `app/globals.css`: white, black, tomato, pink, blush; square corners, no shadows; Archivo, expanded (`font-display`) for headlines, big numbers and the logo (`app/_ui/logo.tsx`). The book says red in a dashboard is only for the logo (red also means error), so `brand` appears only in the logo field and on the sign-in poster; inside, the accent is pink behind black text. Never hardcode a hex in a component. Status colours only for status.
 
 ## Rules
 
@@ -34,5 +36,5 @@ Next.js 16 (App Router, `proxy.ts` instead of middleware) + Supabase (auth + Pos
 ```sh
 npm run dev
 npm run typecheck && npm test && npm run build
-npm run admin -- you@example.com [password] [name]   # make an email an FG Content admin
+npm run admin -- you@example.com [password] [name]   # make an email a Bravio panel admin
 ```

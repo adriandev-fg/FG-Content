@@ -131,7 +131,7 @@ export function ContentEditor({ item, comments, businessName }: { item: ContentI
 
   const primary: { label: string; status: Status; tone: string } | null =
     status === "draft" || status === "changes_requested"
-      ? { label: t.editor.sendToClient, status: "in_review", tone: btn.accent }
+      ? { label: t.editor.sendToClient, status: "in_review", tone: btn.primary }
       : status === "in_review"
         ? { label: t.editor.approveForClient, status: "approved", tone: btn.outline }
         : status === "approved"
@@ -152,7 +152,7 @@ export function ContentEditor({ item, comments, businessName }: { item: ContentI
               <Icon name="check" size={14} /> {approval}
             </span>
           )}
-          <span className={`text-[13px] ${dirty ? "font-semibold text-accent-ink" : "text-fg-dim"}`} aria-live="polite">
+          <span className={`text-[13px] ${dirty ? "font-semibold bg-pink px-1.5 py-0.5 text-fg" : "text-fg-dim"}`} aria-live="polite">
             {pending ? t.common.saving : dirty ? t.editor.unsaved : t.editor.allSaved}
           </span>
         </div>
@@ -165,7 +165,7 @@ export function ContentEditor({ item, comments, businessName }: { item: ContentI
             value={status}
             disabled={pending}
             onChange={(e) => save(e.target.value as Status)}
-            className="h-11 rounded-lg border border-line-bright bg-raised px-2 text-[13px] font-semibold sm:h-10"
+            className="h-11 border border-line-bright bg-raised px-2 text-[13px] font-semibold sm:h-10"
           >
             {STATUSES.map((s) => (
               <option key={s} value={s}>
@@ -207,7 +207,7 @@ export function ContentEditor({ item, comments, businessName }: { item: ContentI
                 onChange={(e) => patch({ title: e.target.value.replace(/\n/g, " ") })}
                 onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
                 maxLength={300}
-                className="block w-full resize-none overflow-hidden bg-transparent font-display text-[1.625rem] leading-tight font-[800] tracking-[-0.02em] outline-none placeholder:text-fg-dim sm:text-[2rem]"
+                className="block w-full resize-none overflow-hidden bg-transparent font-display text-2xl leading-tight outline-none placeholder:text-fg-dim sm:text-[1.875rem]"
               />
             </div>
             <Toolbar editor={editor} />
@@ -317,7 +317,7 @@ function Details({ draft, patch }: { draft: Draft; patch: (p: Partial<Draft>) =>
                 type="button"
                 aria-pressed={on}
                 onClick={() => patch({ platforms: on ? draft.platforms.filter((x) => x !== p) : [...draft.platforms, p] })}
-                className={`h-10 rounded-lg border px-3 text-[13px] font-semibold transition ${on ? "border-fg bg-fg text-ground" : "border-line-bright bg-raised text-fg-muted hover:border-fg"}`}
+                className={`h-10 border px-3 text-[13px] font-semibold transition ${on ? "border-fg bg-fg text-ground" : "border-line-bright bg-raised text-fg-muted hover:border-fg"}`}
               >
                 {t.platforms[p]}
               </button>
@@ -409,7 +409,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
             disabled={tool.disabled}
             onMouseDown={(e) => e.preventDefault()}
             onClick={tool.run}
-            className={`grid size-9 place-items-center rounded-md text-sm transition disabled:opacity-30 ${tool.active ? "bg-fg text-ground" : "text-fg-muted hover:bg-sunk hover:text-fg"} ${tool.className ?? ""}`}
+            className={`grid size-9 place-items-center text-sm transition disabled:opacity-30 ${tool.active ? "bg-fg text-ground" : "text-fg-muted hover:bg-sunk hover:text-fg"} ${tool.className ?? ""}`}
           >
             {tool.text}
           </button>

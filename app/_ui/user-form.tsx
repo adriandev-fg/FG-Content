@@ -78,7 +78,7 @@ export function UserForm({ businesses, businessId }: { businesses: { id: string;
       </Field>
       <FormError message={state?.error} />
       {state?.ok && (
-        <p role="status" className="rounded-lg bg-good-soft px-3 py-2 text-sm text-good">
+        <p role="status" className="bg-good-soft px-3 py-2 text-sm text-good">
           {state.ok}
         </p>
       )}

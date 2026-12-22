@@ -9,11 +9,11 @@ import type { Comment, Thread } from "@/lib/content/types";
 /** Every mutation returns an error message, or null on success. */
 type Mutation<A extends unknown[]> = (...args: A) => Promise<string | null>;
 
-const smallButton = "h-9 rounded-lg bg-fg px-3.5 text-[13px] font-semibold text-ground transition hover:bg-accent-deep disabled:opacity-50";
-const ghostButton = "h-9 rounded-lg px-3 text-[13px] font-semibold text-fg-muted transition hover:text-fg disabled:opacity-50";
-const linkButton = "min-h-8 text-[13px] font-semibold text-accent-ink hover:underline underline-offset-2 disabled:opacity-50";
+const smallButton = "h-9 bg-fg px-3.5 text-[13px] font-semibold text-ground transition hover:bg-pink hover:text-fg disabled:opacity-50";
+const ghostButton = "h-9 px-3 text-[13px] font-semibold text-fg-muted transition hover:text-fg disabled:opacity-50";
+const linkButton = "min-h-8 text-[13px] font-semibold underline decoration-2 underline-offset-4 hover:decoration-pink disabled:opacity-50";
 const textareaClass =
-  "min-h-[76px] w-full resize-y rounded-lg border border-line-bright bg-raised px-3 py-2 text-sm outline-none transition placeholder:text-fg-dim focus:border-fg focus:ring-4 focus:ring-accent/15";
+  "min-h-[76px] w-full resize-y border border-line-bright bg-raised px-3 py-2 text-sm outline-none transition placeholder:text-fg-dim focus:border-fg focus:ring-1 focus:ring-fg";
 
 /**
  * The comment column shared by the team's editor and the client's review. Threads are anchored to
@@ -58,11 +58,11 @@ export function CommentPanel({
 
   return (
     <aside className="grid content-start gap-3 xl:sticky xl:top-6 xl:max-h-[calc(100dvh-3rem)] xl:overflow-y-auto xl:pb-1">
-      <h2 className="flex items-center justify-between text-xs font-bold tracking-[0.08em] text-fg-dim uppercase">
+      <h2 className="flex items-center justify-between font-display text-lg">
         <span>{t.comments.heading}</span>
-        {open.length > 0 && <span className="tabular rounded-full bg-accent-soft px-2.5 py-0.5 tracking-normal text-accent-ink normal-case">{fill(t.comments.open, { n: open.length })}</span>}
+        {open.length > 0 && <span className="tabular bg-pink px-2.5 py-0.5 tracking-normal font-sans text-xs font-semibold text-fg [font-stretch:100%]">{fill(t.comments.open, { n: open.length })}</span>}
       </h2>
-      {guide && <div className="rounded-xl border border-line bg-sunk px-4 py-3 text-sm">{guide}</div>}
+      {guide && <div className="bg-sunk px-4 py-3 text-sm">{guide}</div>}
       {readOnlyNote && <p className="text-sm text-fg-muted">{readOnlyNote}</p>}
       {composerQuote && onSubmitComposer && onCancelComposer && <NewComment quote={composerQuote} onSubmit={onSubmitComposer} onCancel={onCancelComposer} />}
       {general && onGeneral && (
@@ -118,7 +118,7 @@ function NewComment({ quote, onSubmit, onCancel }: { quote: string | null; onSub
     });
   };
   return (
-    <div ref={ref} className="grid gap-2 rounded-xl border border-accent/50 bg-raised p-3 shadow-sm">
+    <div ref={ref} className="grid gap-2 border border-fg bg-raised p-3">
       {quote ? <Quote text={quote} /> : <p className="text-[11px] font-bold tracking-wider text-fg-dim uppercase">{t.comments.wholePiece}</p>}
       <textarea
         autoFocus
@@ -132,7 +132,7 @@ function NewComment({ quote, onSubmit, onCancel }: { quote: string | null; onSub
         aria-label={t.comments.placeholder}
         className={textareaClass}
       />
-      {error && <p className="rounded-lg bg-bad-soft px-3 py-2 text-xs text-bad">{error}</p>}
+      {error && <p className="border-l-4 border-bad bg-bad-soft px-3 py-2 text-xs text-bad">{error}</p>}
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className={smallButton} disabled={pending || !body.trim()} onClick={submit}>
           {pending ? t.comments.posting : t.comments.comment}
@@ -145,7 +145,7 @@ function NewComment({ quote, onSubmit, onCancel }: { quote: string | null; onSub
   );
 }
 
-const Quote = ({ text }: { text: string }) => <p className="line-clamp-3 border-l-[3px] border-accent/60 pl-2 text-[13px] leading-relaxed text-fg-muted">{text}</p>;
+const Quote = ({ text }: { text: string }) => <p className="line-clamp-3 border-l-4 border-pink pl-2 text-[13px] leading-relaxed text-fg-muted">{text}</p>;
 
 function ThreadCard({
   thread,
@@ -179,17 +179,17 @@ function ThreadCard({
   return (
     <div
       onClick={() => onActivate(thread.id)}
-      className={`grid cursor-pointer gap-2 rounded-xl border bg-raised p-3 transition ${active ? "border-accent shadow-sm" : "border-line hover:border-line-bright"} ${thread.resolved_at ? "opacity-75" : ""}`}
+      className={`grid cursor-pointer gap-2 border bg-raised p-3 transition ${active ? "border-fg ring-1 ring-fg ring-inset" : "border-line hover:border-line-bright"} ${thread.resolved_at ? "opacity-75" : ""}`}
     >
       {thread.quote ? <Quote text={thread.quote} /> : <p className="text-[11px] font-bold tracking-wider text-fg-dim uppercase">{t.comments.wholePiece}</p>}
-      {detached && <p className="w-fit rounded-full bg-sunk px-2.5 py-0.5 text-xs font-semibold text-fg-muted">{t.comments.textChanged}</p>}
+      {detached && <p className="w-fit bg-sunk px-2.5 py-0.5 text-xs font-semibold text-fg-muted">{t.comments.textChanged}</p>}
       <CommentLine comment={thread} />
       {thread.replies.map((r) => (
         <div key={r.id} className="border-t border-line pt-2">
           <CommentLine comment={r} />
         </div>
       ))}
-      {error && <p className="rounded-lg bg-bad-soft px-3 py-2 text-xs text-bad">{error}</p>}
+      {error && <p className="border-l-4 border-bad bg-bad-soft px-3 py-2 text-xs text-bad">{error}</p>}
       {replying && onReply ? (
         <div className="grid gap-2" onClick={(e) => e.stopPropagation()}>
           <textarea autoFocus value={body} onChange={(e) => setBody(e.target.value)} maxLength={4000} placeholder={t.comments.replyPlaceholder} aria-label={t.comments.replyPlaceholder} className={textareaClass} />
@@ -241,7 +241,7 @@ function CommentLine({ comment }: { comment: Comment }) {
     <div className="grid gap-0.5">
       <div className="flex flex-wrap items-baseline gap-x-2 text-xs text-fg-dim">
         <strong className="text-[13px] text-fg">{comment.author_name || (comment.author_kind === "team" ? t.comments.team : t.comments.client)}</strong>
-        {comment.author_kind === "team" && <span className="rounded-full bg-accent-soft px-2 py-px font-semibold text-accent-ink">{t.comments.team}</span>}
+        {comment.author_kind === "team" && <span className="bg-pink px-2 py-px font-semibold text-fg">{t.comments.team}</span>}
         <span className="tabular">{fmtDateTime(comment.created_at, locale)}</span>
       </div>
       <p className="text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap">{comment.body}</p>

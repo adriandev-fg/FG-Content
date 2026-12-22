@@ -42,7 +42,7 @@ export default async function ContentIndex({ searchParams }: { searchParams: Pro
         intro={isAdmin ? t.content.intro : t.content.introClient}
         actions={
           isAdmin && (
-            <Link href={newHref} className={btn.accent}>
+            <Link href={newHref} className={btn.primary}>
               <Icon name="plus" size={16} /> {t.content.newContent}
             </Link>
           )

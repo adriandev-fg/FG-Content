@@ -14,7 +14,7 @@ export function ContentList({ rows, t, locale, client, showBusiness }: { rows: C
     <>
       <div className={`${card} hidden overflow-hidden md:block`}>
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-line bg-sunk/60 text-xs font-semibold text-fg-dim">
+          <thead className="border-b border-line bg-sunk text-xs font-semibold text-fg-dim">
             <tr>
               <th className="px-4 py-2.5 font-semibold">{t.content.colTitle}</th>
               <th className="px-3 py-2.5 font-semibold">{t.content.colFormat}</th>
@@ -29,9 +29,9 @@ export function ContentList({ rows, t, locale, client, showBusiness }: { rows: C
           </thead>
           <tbody className="divide-y divide-line">
             {rows.map((r) => (
-              <tr key={r.id} className="group relative transition hover:bg-ground">
+              <tr key={r.id} className="group relative transition hover:bg-sunk">
                 <td className="max-w-0 px-4 py-3 lg:w-[42%]">
-                  <Link href={`/content/${r.id}`} className="block truncate font-semibold after:absolute after:inset-0 group-hover:text-accent-ink">
+                  <Link href={`/content/${r.id}`} className="block truncate font-semibold after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 underline-offset-4">
                     {r.title}
                   </Link>
                   {showBusiness && <span className="block truncate text-[13px] text-fg-dim">{r.business_name}</span>}
@@ -46,7 +46,7 @@ export function ContentList({ rows, t, locale, client, showBusiness }: { rows: C
                 <td className="px-3 py-3">
                   <StatusBadge status={r.status} t={t} client={client} />
                 </td>
-                <td className="tabular px-4 py-3 text-right font-semibold">{r.open_comments > 0 ? <span className="text-accent-ink">{r.open_comments}</span> : <span className="text-fg-dim">-</span>}</td>
+                <td className="tabular px-4 py-3 text-right font-semibold">{r.open_comments > 0 ? <span className="bg-pink px-1.5 py-0.5 text-fg">{r.open_comments}</span> : <span className="text-fg-dim">-</span>}</td>
               </tr>
             ))}
           </tbody>
@@ -66,7 +66,7 @@ export function ContentList({ rows, t, locale, client, showBusiness }: { rows: C
                 <FormatTag format={r.format} t={t} />
                 <Platforms platforms={r.platforms} t={t} />
                 <span className="tabular">{date(r)}</span>
-                {r.open_comments > 0 && <span className="font-semibold text-accent-ink">{fill(t.content.openComments, { n: r.open_comments })}</span>}
+                {r.open_comments > 0 && <span className="font-semibold bg-pink px-1.5 py-0.5 text-fg">{fill(t.content.openComments, { n: r.open_comments })}</span>}
               </div>
             </Link>
           </li>

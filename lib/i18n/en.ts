@@ -4,10 +4,10 @@
  */
 export const en = {
   meta: {
-    title: "FG Content",
+    title: "Bravio panel",
     description: "Scripts for reels, posts and carousels, reviewed and approved in one place.",
   },
-  brand: "Content",
+  brand: "panel",
   nav: {
     overview: "Overview",
     content: "Content",
@@ -48,7 +48,7 @@ export const en = {
     submit: "Sign in",
     submitting: "Signing in...",
     invalid: "Wrong email or password.",
-    noAccess: "This account has no access to FG Content. Ask your Fast Growth contact to add you.",
+    noAccess: "This account has no access to the Bravio panel. Ask your Bravio contact to add you.",
     signOut: "Sign out",
   },
   formats: {
@@ -207,7 +207,7 @@ export const en = {
     resolve: "Resolve",
     reopen: "Reopen",
     cancel: "Cancel",
-    team: "Fast Growth",
+    team: "Bravio",
     client: "Client",
     empty: "No comments yet.",
     emptyTeam: "No comments yet. The client's comments show up here.",
@@ -278,7 +278,7 @@ export const en = {
     colAccess: "Access",
     colAdded: "Added",
     remove: "Remove access",
-    removeConfirm: "Remove {name}'s access to FG Content? Their login stays, but they can't see anything here.",
+    removeConfirm: "Remove {name}'s access to the Bravio panel? Their login stays, but they can't see anything here.",
     resetPassword: "Set new password",
     resetPrompt: "New password for {name} (at least 8 characters):",
     resetDone: "Password changed. Send it to them yourself.",

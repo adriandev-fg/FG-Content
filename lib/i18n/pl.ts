@@ -3,10 +3,10 @@ import type { Dict } from "./en";
 /** Polish copy. Same shape as en.ts. */
 export const pl: Dict = {
   meta: {
-    title: "FG Content",
+    title: "Bravio panel",
     description: "Scenariusze rolek, postów i karuzel, sprawdzane i akceptowane w jednym miejscu.",
   },
-  brand: "Content",
+  brand: "panel",
   nav: {
     overview: "Przegląd",
     content: "Treści",
@@ -47,7 +47,7 @@ export const pl: Dict = {
     submit: "Zaloguj się",
     submitting: "Loguję...",
     invalid: "Zły e-mail lub hasło.",
-    noAccess: "To konto nie ma dostępu do FG Content. Poproś swoją osobę kontaktową w Fast Growth o dodanie.",
+    noAccess: "To konto nie ma dostępu do panelu Bravio. Poproś swoją osobę kontaktową w Bravio o dodanie.",
     signOut: "Wyloguj",
   },
   formats: {
@@ -205,7 +205,7 @@ export const pl: Dict = {
     resolve: "Rozwiąż",
     reopen: "Otwórz ponownie",
     cancel: "Anuluj",
-    team: "Fast Growth",
+    team: "Bravio",
     client: "Klient",
     empty: "Brak komentarzy.",
     emptyTeam: "Brak komentarzy. Tutaj pojawią się komentarze klienta.",
@@ -276,7 +276,7 @@ export const pl: Dict = {
     colAccess: "Dostęp",
     colAdded: "Dodano",
     remove: "Odbierz dostęp",
-    removeConfirm: "Odebrać dostęp do FG Content dla {name}? Login zostaje, ale nic tu nie zobaczy.",
+    removeConfirm: "Odebrać dostęp do panelu Bravio dla {name}? Login zostaje, ale nic tu nie zobaczy.",
     resetPassword: "Ustaw nowe hasło",
     resetPrompt: "Nowe hasło dla {name} (co najmniej 8 znaków):",
     resetDone: "Hasło zmienione. Wyślij je samodzielnie.",

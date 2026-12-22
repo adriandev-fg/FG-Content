@@ -26,7 +26,7 @@ export default async function BusinessesPage({ searchParams }: { searchParams: P
           ) : (
             <div className={`${card} overflow-x-auto`}>
               <table className="w-full min-w-[560px] text-left text-sm">
-                <thead className="border-b border-line bg-sunk/60 text-xs text-fg-dim">
+                <thead className="border-b border-line bg-sunk text-xs text-fg-dim">
                   <tr>
                     <th className="px-4 py-2.5 font-semibold">{t.businesses.colName}</th>
                     <th className="px-3 py-2.5 text-right font-semibold">{t.businesses.colContent}</th>
@@ -37,16 +37,16 @@ export default async function BusinessesPage({ searchParams }: { searchParams: P
                 </thead>
                 <tbody className="tabular divide-y divide-line">
                   {businesses.map((b) => (
-                    <tr key={b.id} className="group relative hover:bg-ground">
+                    <tr key={b.id} className="group relative hover:bg-sunk">
                       <td className="px-4 py-3">
-                        <Link href={`/businesses/${b.id}`} className="font-semibold after:absolute after:inset-0 group-hover:text-accent-ink">
+                        <Link href={`/businesses/${b.id}`} className="font-semibold after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 underline-offset-4">
                           {b.name}
                         </Link>
-                        {b.archived_at && <span className="ml-2 rounded-full bg-sunk px-2 py-0.5 text-xs text-fg-muted">{t.businesses.archived}</span>}
+                        {b.archived_at && <span className="ml-2 bg-sunk px-2 py-0.5 text-xs text-fg-muted">{t.businesses.archived}</span>}
                       </td>
                       <td className="px-3 py-3 text-right">{b.content}</td>
                       <td className="px-3 py-3 text-right">{b.waiting || <span className="text-fg-dim">-</span>}</td>
-                      <td className="px-3 py-3 text-right">{b.changes ? <span className="font-bold text-accent-ink">{b.changes}</span> : <span className="text-fg-dim">-</span>}</td>
+                      <td className="px-3 py-3 text-right">{b.changes ? <span className="font-bold bg-pink px-1.5 py-0.5 text-fg">{b.changes}</span> : <span className="text-fg-dim">-</span>}</td>
                       <td className="px-4 py-3 text-right">{b.logins}</td>
                     </tr>
                   ))}
@@ -59,7 +59,7 @@ export default async function BusinessesPage({ searchParams }: { searchParams: P
           </Link>
         </div>
         <section className={`${card} p-5 sm:p-6`}>
-          <h2 className="mb-4 text-lg font-[800] tracking-tight">{t.businesses.new}</h2>
+          <h2 className="mb-4 font-display text-lg">{t.businesses.new}</h2>
           <BusinessForm />
         </section>
       </div>

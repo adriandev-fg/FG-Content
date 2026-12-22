@@ -80,7 +80,7 @@ if (old?.length) {
 if (process.argv.includes("--remove")) process.exit(0);
 
 const { data: admin } = await db.from("fgc_profiles").select("user_id, name, email").eq("role", "admin").order("created_at").limit(1).maybeSingle();
-const team = { id: admin?.user_id ?? null, name: admin?.name || "Fast Growth" };
+const team = { id: admin?.user_id ?? null, name: admin?.name || "Bravio" };
 
 // ---------------------------------------------------------------- businesses and logins
 

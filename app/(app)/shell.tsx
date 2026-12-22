@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { signOut } from "@/app/actions/session";
+import { Wordmark } from "@/app/_ui/logo";
 import { Icon, type IconName } from "@/app/_ui/icons";
 import { LanguageSwitch } from "@/app/_ui/language-switch";
 import { useI18n } from "@/lib/i18n/client";
@@ -11,8 +12,8 @@ import { useI18n } from "@/lib/i18n/client";
 type Item = { href: string; key: "overview" | "content" | "calendar" | "businesses" | "users" | "account"; icon: IconName; badge?: number };
 
 /**
- * Desktop: a dark sidebar (the deep band of the Fast Growth site) with the logo, the sections and the
- * user. Phone: a top bar and bottom tabs for the three daily sections, with the rest behind Menu.
+ * Desktop: a blush sidebar with the red logo field on top (the only red in the panel), the sections and the
+ * user. Phone: a red logo bar and bottom tabs for the three daily sections, with the rest behind Menu.
  */
 export function Shell({ role, name, businessName, attention, children }: { role: "admin" | "client"; name: string; businessName: string | null; attention: number; children: ReactNode }) {
   const { t } = useI18n();
@@ -38,39 +39,38 @@ export function Shell({ role, name, businessName, attention, children }: { role:
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-dvh flex-col bg-deep px-3 py-5 text-on-deep lg:flex">
-        <Link href="/" className="mb-1 flex items-center gap-2.5 px-3 py-1">
-          <img src="/mark-reversed.svg" alt="" width={28} height={28} className="size-7" />
-          <span className="text-[15px] font-[800] tracking-tight">
-            Fast Growth <span className="font-semibold text-on-deep-muted">{t.brand}</span>
-          </span>
-        </Link>
-        {businessName && <p className="mx-3 mt-3 truncate rounded-lg bg-deep-raised px-3 py-2 text-[13px] font-semibold">{businessName}</p>}
-        <nav className="mt-6 grid gap-0.5">
+      <aside className="sticky top-0 hidden h-dvh flex-col overflow-y-auto bg-sunk lg:flex">
+        <div className="on-brand border-b-[12px] border-pink bg-brand text-raised">
+          <Link href="/" aria-label={t.meta.title} className="-outline-offset-4 block px-5 pt-7 pb-4">
+            <Wordmark className="-ml-[0.05em] block text-[2.6875rem]" />
+            <span className="mt-2 block text-lg leading-none font-bold">{t.brand}</span>
+          </Link>
+        </div>
+        {businessName && <p className="truncate border-b border-line px-5 py-3 text-sm font-bold">{businessName}</p>}
+        <nav className="mt-4 grid">
           {items.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`group relative flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-semibold transition ${
-                isActive(item.href) ? "bg-deep-raised text-on-deep" : "text-on-deep-muted hover:bg-deep-raised/60 hover:text-on-deep"
+              className={`flex h-11 items-center gap-3 px-5 -outline-offset-4 text-[15px] font-semibold transition ${
+                isActive(item.href) ? "bg-fg text-ground" : "text-fg hover:bg-pink"
               }`}
             >
-              {isActive(item.href) && <span aria-hidden className="absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-accent" />}
               <Icon name={item.icon} />
               <span className="flex-1">{t.nav[item.key]}</span>
-              {Boolean(item.badge) && <span className="tabular grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-bold text-deep">{item.badge}</span>}
+              {Boolean(item.badge) && <span className={`tabular grid h-5 min-w-5 place-items-center px-1.5 text-xs font-bold ${isActive(item.href) ? "bg-pink text-fg" : "bg-fg text-ground"}`}>{item.badge}</span>}
             </Link>
           ))}
         </nav>
-        <div className="mt-auto grid gap-3 border-t border-line-deep px-1 pt-4">
-          <p className="truncate px-2 text-[13px] text-on-deep-muted" title={name}>
+        <div className="mt-auto grid gap-2 px-3 pt-6 pb-4">
+          <p className="truncate px-2 text-[13px] font-semibold text-fg-muted" title={name}>
             {name}
           </p>
           <div className="flex items-center justify-between gap-2">
-            <LanguageSwitch tone="dark" />
+            <LanguageSwitch />
             <form action={signOut}>
-              <button className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-semibold text-on-deep-muted transition hover:text-on-deep">
+              <button className="inline-flex h-8 items-center gap-1.5 px-2 text-xs font-semibold text-fg-muted transition hover:text-fg hover:underline">
                 <Icon name="out" size={15} />
                 {t.nav.signOut}
               </button>
@@ -80,12 +80,12 @@ export function Shell({ role, name, businessName, attention, children }: { role:
       </aside>
 
       {/* Phone and tablet top bar */}
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-ground/95 px-4 backdrop-blur lg:hidden">
-        <Link href="/" className="flex min-w-0 items-center gap-2">
-          <img src="/mark.svg" alt="" width={26} height={26} className="size-6.5" />
-          <span className="truncate text-sm font-[800] tracking-tight">{businessName ?? `Fast Growth ${t.brand}`}</span>
+      <header className="on-brand sticky top-0 z-30 flex h-14 items-center justify-between gap-3 bg-brand px-4 text-raised lg:hidden">
+        <Link href="/" className="flex min-h-11 min-w-0 items-baseline gap-2 pt-2.5">
+          <Wordmark className="text-2xl" />
+          <span className="truncate text-sm font-bold">{businessName ?? t.brand}</span>
         </Link>
-        <LanguageSwitch />
+        <LanguageSwitch tone="brand" />
       </header>
 
       <main className="min-w-0 px-4 pt-6 pb-28 sm:px-8 lg:px-10 lg:pt-10 lg:pb-16">
@@ -98,8 +98,8 @@ export function Shell({ role, name, businessName, attention, children }: { role:
           <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={`relative grid h-14 place-items-center content-center gap-0.5 text-[11px] font-semibold ${isActive(item.href) ? "text-fg" : "text-fg-dim"}`}>
             <Icon name={item.icon} size={20} />
             {t.nav[item.key]}
-            {Boolean(item.badge) && <span className="tabular absolute top-1.5 left-[calc(50%+6px)] grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-bold text-deep">{item.badge}</span>}
-            {isActive(item.href) && <span aria-hidden className="absolute top-0 h-[3px] w-8 rounded-b bg-accent" />}
+            {Boolean(item.badge) && <span className="tabular absolute top-1.5 left-[calc(50%+6px)] grid h-4 min-w-4 place-items-center bg-fg px-1 text-[10px] font-bold text-ground">{item.badge}</span>}
+            {isActive(item.href) && <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-fg" />}
           </Link>
         ))}
         <button type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)} className={`grid h-14 place-items-center content-center gap-0.5 text-[11px] font-semibold ${rest.some((i) => isActive(i.href)) || menuOpen ? "text-fg" : "text-fg-dim"}`}>
@@ -108,17 +108,17 @@ export function Shell({ role, name, businessName, attention, children }: { role:
         </button>
       </nav>
       {menuOpen && (
-        <div className="fixed inset-0 z-20 bg-deep/30 lg:hidden" onClick={() => setMenuOpen(false)}>
-          <div className="absolute inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] grid gap-1 rounded-t-2xl border-t border-line bg-raised p-3" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-20 bg-fg/30 lg:hidden" onClick={() => setMenuOpen(false)}>
+          <div className="absolute inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] grid gap-1 border-t border-fg bg-raised p-3" onClick={(e) => e.stopPropagation()}>
             {rest.map((item) => (
-              <Link key={item.href} href={item.href} className={`flex h-12 items-center gap-3 rounded-lg px-3 text-[15px] font-semibold ${isActive(item.href) ? "bg-sunk" : ""}`}>
+              <Link key={item.href} href={item.href} className={`flex h-12 items-center gap-3 px-3 text-[15px] font-semibold ${isActive(item.href) ? "bg-sunk" : ""}`}>
                 <Icon name={item.icon} />
                 {t.nav[item.key]}
               </Link>
             ))}
             <p className="mt-1 truncate border-t border-line px-3 pt-3 text-[13px] text-fg-dim">{name}</p>
             <form action={signOut}>
-              <button className="flex h-12 w-full items-center gap-3 rounded-lg px-3 text-[15px] font-semibold text-fg-muted">
+              <button className="flex h-12 w-full items-center gap-3 px-3 text-[15px] font-semibold text-fg-muted">
                 <Icon name="out" />
                 {t.nav.signOut}
               </button>
