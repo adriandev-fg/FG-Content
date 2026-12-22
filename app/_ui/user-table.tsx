@@ -24,16 +24,16 @@ export function UserTable({ users, me }: { users: UserRow[]; me: string }) {
           {message.text}
         </p>
       )}
-      <ul className={`${card} divide-y divide-line ${pending ? "opacity-70" : ""}`}>
+      <ul className={`divide-y divide-line border-t border-b border-t-fg border-b-line ${pending ? "opacity-70" : ""}`}>
         {users.map((u) => (
-          <li key={u.user_id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+          <li key={u.user_id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
             <div className="grid min-w-0 flex-1 basis-56 gap-0.5">
               <span className="truncate font-semibold">
                 {who(u)} {u.user_id === me && <span className="font-normal text-fg-dim">({t.users.you})</span>}
               </span>
               {u.name && <span className="truncate text-[13px] text-fg-dim">{u.email}</span>}
             </div>
-            <span className={`inline-flex h-6 items-center px-2.5 text-xs font-semibold ${u.role === "admin" ? "bg-fg text-ground" : "bg-sunk text-fg-muted"}`}>
+            <span className={`text-[13px] font-semibold ${u.role === "admin" ? "text-fg" : "text-fg-muted"}`}>
               {u.role === "admin" ? t.users.admin : (u.business_name ?? t.users.client)}
             </span>
             <span className="tabular hidden text-[13px] text-fg-dim md:inline">{fmtDateTime(u.created_at, locale)}</span>

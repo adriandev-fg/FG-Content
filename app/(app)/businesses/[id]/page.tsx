@@ -55,7 +55,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
             <p className="text-[13px] text-fg-dim">{t.businesses.loginsHint}</p>
           </div>
           <UserTable users={profiles.map((p) => ({ ...p, business_name: business.name }))} me={viewer.id} />
-          <div className={`${card} p-5 sm:p-6`}>
+          <div className={"bg-sunk p-5 sm:p-6"}>
             <h3 className="mb-4 text-[15px] font-bold">{t.users.new}</h3>
             <UserForm businesses={[]} businessId={id} />
           </div>

@@ -21,14 +21,14 @@ export function Filters({ filters }: { filters: FilterDef[] }) {
   };
   const active = filters.some((f) => params.get(f.name));
   return (
-    <div className={`mb-5 flex flex-wrap items-end gap-2 ${pending ? "opacity-70" : ""}`}>
+    <div className={`mb-5 grid grid-cols-2 items-end gap-2 sm:flex sm:flex-wrap ${pending ? "opacity-70" : ""}`}>
       {filters.map((f) => (
         <label key={f.name} className="grid gap-1">
           <span className="text-xs font-semibold text-fg-dim">{f.label}</span>
           <select
             value={params.get(f.name) ?? ""}
             onChange={(e) => set(f.name, e.target.value)}
-            className={`h-11 max-w-56 border bg-raised px-2.5 text-[13px] font-semibold sm:h-10 ${params.get(f.name) ? "border-fg" : "border-line-bright"}`}
+            className={`h-11 w-full sm:w-auto sm:max-w-56 border bg-raised px-2.5 text-[13px] font-semibold sm:h-10 ${params.get(f.name) ? "border-fg" : "border-line-bright"}`}
           >
             <option value="">{f.allLabel}</option>
             {f.options.map((o) => (

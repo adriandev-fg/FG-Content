@@ -191,7 +191,7 @@ export function ContentReview({ item, comments, preview, meta }: { item: Content
           <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 flex items-center gap-2 border-t border-line bg-raised/95 px-4 py-2.5 backdrop-blur lg:hidden">
             <a href="#comments" aria-label={t.comments.heading} className="mr-auto inline-flex h-11 min-w-11 items-center justify-center gap-1.5 text-sm font-semibold text-fg-muted">
               <Icon name="chat" size={20} />
-              {openThreads > 0 && <span className="tabular grid h-5 min-w-5 place-items-center bg-pink px-1.5 text-xs text-fg">{openThreads}</span>}
+              {openThreads > 0 && <span className="tabular grid h-5 min-w-5 place-items-center bg-fg px-1.5 text-xs text-ground">{openThreads}</span>}
             </a>
             {actions}
           </div>

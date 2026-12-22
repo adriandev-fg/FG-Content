@@ -12,7 +12,7 @@ import { useI18n } from "@/lib/i18n/client";
 type Item = { href: string; key: "overview" | "content" | "calendar" | "businesses" | "users" | "account"; icon: IconName; badge?: number };
 
 /**
- * Desktop: a blush sidebar with the red logo field on top (the only red in the panel), the sections and the
+ * Desktop: a neutral sidebar with the red logo field on top (the only red in the panel), the sections and the
  * user. Phone: a red logo bar and bottom tabs for the three daily sections, with the rest behind Menu.
  */
 export function Shell({ role, name, businessName, attention, children }: { role: "admin" | "client"; name: string; businessName: string | null; attention: number; children: ReactNode }) {
@@ -38,11 +38,11 @@ export function Shell({ role, name, businessName, attention, children }: { role:
   const rest = items.slice(3);
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-dvh flex-col overflow-y-auto bg-sunk lg:flex">
-        <div className="on-brand border-b-[12px] border-pink bg-brand text-raised">
+    <div className="min-h-dvh lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-dvh flex-col overflow-y-auto border-r border-line bg-sunk lg:flex">
+        <div className="on-brand bg-brand text-raised">
           <Link href="/" aria-label={t.meta.title} className="-outline-offset-4 block px-5 pt-7 pb-4">
-            <Wordmark className="-ml-[0.05em] block text-[2.6875rem]" />
+            <Wordmark className="-ml-[0.05em] block text-[2.5rem]" />
             <span className="mt-2 block text-lg leading-none font-bold">{t.brand}</span>
           </Link>
         </div>
@@ -54,12 +54,12 @@ export function Shell({ role, name, businessName, attention, children }: { role:
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={`flex h-11 items-center gap-3 px-5 -outline-offset-4 text-[15px] font-semibold transition ${
-                isActive(item.href) ? "bg-fg text-ground" : "text-fg hover:bg-pink"
+                isActive(item.href) ? "bg-raised text-fg" : "text-fg-muted hover:text-fg"
               }`}
             >
               <Icon name={item.icon} />
               <span className="flex-1">{t.nav[item.key]}</span>
-              {Boolean(item.badge) && <span className={`tabular grid h-5 min-w-5 place-items-center px-1.5 text-xs font-bold ${isActive(item.href) ? "bg-pink text-fg" : "bg-fg text-ground"}`}>{item.badge}</span>}
+              {Boolean(item.badge) && <span className={`tabular grid h-5 min-w-5 place-items-center px-1.5 text-xs font-bold bg-fg text-ground`}>{item.badge}</span>}
             </Link>
           ))}
         </nav>

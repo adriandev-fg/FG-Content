@@ -24,21 +24,21 @@ export default async function BusinessesPage({ searchParams }: { searchParams: P
           {businesses.length === 0 ? (
             <EmptyState text={t.businesses.empty} />
           ) : (
-            <div className={`${card} overflow-x-auto`}>
+            <div className={"overflow-x-auto"}>
               <table className="w-full min-w-[560px] text-left text-sm">
-                <thead className="border-b border-line bg-sunk text-xs text-fg-dim">
+                <thead className="border-b border-fg text-[13px] text-fg-dim">
                   <tr>
-                    <th className="px-4 py-2.5 font-semibold">{t.businesses.colName}</th>
+                    <th className="pr-3 py-2.5 font-semibold">{t.businesses.colName}</th>
                     <th className="px-3 py-2.5 text-right font-semibold">{t.businesses.colContent}</th>
                     <th className="px-3 py-2.5 text-right font-semibold">{t.businesses.colWaiting}</th>
                     <th className="px-3 py-2.5 text-right font-semibold">{t.businesses.colChanges}</th>
-                    <th className="px-4 py-2.5 text-right font-semibold">{t.businesses.colUsers}</th>
+                    <th className="pl-3 py-2.5 text-right font-semibold">{t.businesses.colUsers}</th>
                   </tr>
                 </thead>
-                <tbody className="tabular divide-y divide-line">
+                <tbody className="tabular divide-y divide-line border-b border-line">
                   {businesses.map((b) => (
-                    <tr key={b.id} className="group relative hover:bg-sunk">
-                      <td className="px-4 py-3">
+                    <tr key={b.id} className="group relative">
+                      <td className="pr-3 py-3">
                         <Link href={`/businesses/${b.id}`} className="font-semibold after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 underline-offset-4">
                           {b.name}
                         </Link>
@@ -46,8 +46,8 @@ export default async function BusinessesPage({ searchParams }: { searchParams: P
                       </td>
                       <td className="px-3 py-3 text-right">{b.content}</td>
                       <td className="px-3 py-3 text-right">{b.waiting || <span className="text-fg-dim">-</span>}</td>
-                      <td className="px-3 py-3 text-right">{b.changes ? <span className="font-bold bg-pink px-1.5 py-0.5 text-fg">{b.changes}</span> : <span className="text-fg-dim">-</span>}</td>
-                      <td className="px-4 py-3 text-right">{b.logins}</td>
+                      <td className="px-3 py-3 text-right">{b.changes ? <span className="font-bold">{b.changes}</span> : <span className="text-fg-dim">-</span>}</td>
+                      <td className="pl-3 py-3 text-right">{b.logins}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -55,10 +55,10 @@ export default async function BusinessesPage({ searchParams }: { searchParams: P
             </div>
           )}
           <Link href={showArchived ? "/businesses" : "/businesses?archived=1"} className="justify-self-start text-[13px] font-semibold text-fg-dim hover:text-fg">
-            {showArchived ? t.common.back : `${t.businesses.archived} →`}
+            {showArchived ? t.common.back : t.businesses.archived}
           </Link>
         </div>
-        <section className={`${card} p-5 sm:p-6`}>
+        <section className={"bg-sunk p-5 sm:p-6"}>
           <h2 className="mb-4 font-display text-lg">{t.businesses.new}</h2>
           <BusinessForm />
         </section>

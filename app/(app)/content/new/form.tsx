@@ -39,8 +39,9 @@ export function NewContentForm({ businesses, businessId, date }: { businesses: {
         <legend className={`${label} mb-1.5`}>{t.newContent.platforms}</legend>
         <div className="flex flex-wrap gap-1.5">
           {PLATFORMS.map((p) => (
-            <label key={p} className="inline-flex h-10 cursor-pointer items-center gap-2 border border-line-bright bg-raised px-3 text-[13px] font-semibold has-[:checked]:border-fg has-[:checked]:bg-fg has-[:checked]:text-ground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-fg">
+            <label key={p} className="inline-flex h-10 cursor-pointer items-center gap-2 border border-line-bright bg-raised px-3 text-[13px] font-semibold text-fg-muted has-[:checked]:border-fg has-[:checked]:text-fg [&:has(:checked)>svg]:block has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-fg">
               <input type="checkbox" name="platforms" value={p} defaultChecked={p === "instagram"} className="sr-only" />
+              <Icon name="check" size={14} className="hidden" />
               {t.platforms[p]}
             </label>
           ))}

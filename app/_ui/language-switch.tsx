@@ -12,7 +12,7 @@ export function LanguageSwitch({ tone = "light" }: { tone?: "light" | "brand" })
   const router = useRouter();
   const [pending, start] = useTransition();
   const base = tone === "brand" ? "text-raised hover:underline" : "text-fg-muted hover:text-fg hover:underline";
-  const active = tone === "brand" ? "bg-pink text-fg" : "bg-fg text-ground";
+  const active = tone === "brand" ? "bg-raised text-fg" : "text-fg underline decoration-2 underline-offset-4";
   return (
     <div role="group" aria-label={t.nav.language} className={`inline-flex gap-0.5 p-0.5 ${pending ? "opacity-60" : ""}`}>
       {LOCALES.map((l) => (

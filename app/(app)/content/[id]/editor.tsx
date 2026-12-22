@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from
 import { addComment, deleteContent, replyComment, resolveThread, saveContent } from "@/app/actions/content";
 import { CommentPanel } from "@/app/_ui/review/comment-panel";
 import { useCommentHighlights } from "@/app/_ui/review/use-comment-highlights";
-import { Icon } from "@/app/_ui/icons";
+import { Icon, type IconName } from "@/app/_ui/icons";
 import { btn, card, input, label, StatusBadge } from "@/app/_ui/ui";
 import { Segmented } from "@/app/_ui/segmented";
 import { docText } from "@/lib/content/doc-text";
@@ -152,7 +152,7 @@ export function ContentEditor({ item, comments, businessName }: { item: ContentI
               <Icon name="check" size={14} /> {approval}
             </span>
           )}
-          <span className={`text-[13px] ${dirty ? "font-semibold bg-pink px-1.5 py-0.5 text-fg" : "text-fg-dim"}`} aria-live="polite">
+          <span className={`text-[13px] ${dirty ? "font-semibold text-fg" : "text-fg-dim"}`} aria-live="polite">
             {pending ? t.common.saving : dirty ? t.editor.unsaved : t.editor.allSaved}
           </span>
         </div>
@@ -300,7 +300,7 @@ export function ContentEditor({ item, comments, businessName }: { item: ContentI
 function Details({ draft, patch }: { draft: Draft; patch: (p: Partial<Draft>) => void }) {
   const { t } = useI18n();
   return (
-    <fieldset className={`${card} grid gap-x-6 gap-y-4 p-5 sm:grid-cols-[auto_minmax(0,1fr)]`}>
+    <fieldset className="flex flex-wrap gap-x-6 gap-y-4 pb-1">
       <legend className="sr-only">{t.editor.details}</legend>
       <div className="grid gap-1.5">
         <span className={label}>{t.newContent.format}</span>
@@ -317,15 +317,16 @@ function Details({ draft, patch }: { draft: Draft; patch: (p: Partial<Draft>) =>
                 type="button"
                 aria-pressed={on}
                 onClick={() => patch({ platforms: on ? draft.platforms.filter((x) => x !== p) : [...draft.platforms, p] })}
-                className={`h-10 border px-3 text-[13px] font-semibold transition ${on ? "border-fg bg-fg text-ground" : "border-line-bright bg-raised text-fg-muted hover:border-fg"}`}
+                className={`inline-flex h-10 items-center gap-1.5 border px-3 text-[13px] font-semibold transition ${on ? "border-fg bg-raised text-fg" : "border-line-bright bg-raised text-fg-muted hover:border-fg"}`}
               >
+                {on && <Icon name="check" size={14} />}
                 {t.platforms[p]}
               </button>
             );
           })}
         </div>
       </div>
-      <div className="grid grid-cols-[minmax(0,11rem)_8rem] gap-3 sm:col-span-2">
+      <div className="grid grid-cols-[minmax(0,11rem)_8rem] gap-3">
         <label className="grid gap-1.5">
           <span className={label}>{t.newContent.date}</span>
           <input type="date" value={draft.publishOn} onChange={(e) => patch({ publishOn: e.target.value })} className={input} />
@@ -386,15 +387,15 @@ function Toolbar({ editor }: { editor: Editor | null }) {
         : null,
   });
   if (!editor || !state) return <div className="h-12 border-b border-line" />;
-  const tools: { key: Exclude<keyof typeof t.editor.toolbar, "label">; text: string; active?: boolean; disabled?: boolean; run: () => void; className?: string }[] = [
+  const tools: { key: Exclude<keyof typeof t.editor.toolbar, "label">; text?: string; icon?: IconName; active?: boolean; disabled?: boolean; run: () => void; className?: string }[] = [
     { key: "bold", text: "B", active: state.bold, run: () => editor.chain().focus().toggleBold().run(), className: "font-black" },
     { key: "italic", text: "I", active: state.italic, run: () => editor.chain().focus().toggleItalic().run(), className: "italic font-serif" },
     { key: "heading", text: "H", active: state.heading, run: () => editor.chain().focus().toggleHeading({ level: 3 }).run(), className: "font-black" },
-    { key: "bullets", text: "•", active: state.bullets, run: () => editor.chain().focus().toggleBulletList().run(), className: "text-lg" },
-    { key: "numbers", text: "1.", active: state.numbers, run: () => editor.chain().focus().toggleOrderedList().run() },
-    { key: "quote", text: "“", active: state.quote, run: () => editor.chain().focus().toggleBlockquote().run(), className: "text-lg" },
-    { key: "undo", text: "↶", disabled: !state.undo, run: () => editor.chain().focus().undo().run() },
-    { key: "redo", text: "↷", disabled: !state.redo, run: () => editor.chain().focus().redo().run() },
+    { key: "bullets", icon: "bullets", active: state.bullets, run: () => editor.chain().focus().toggleBulletList().run() },
+    { key: "numbers", icon: "numbers", active: state.numbers, run: () => editor.chain().focus().toggleOrderedList().run() },
+    { key: "quote", icon: "quote", active: state.quote, run: () => editor.chain().focus().toggleBlockquote().run() },
+    { key: "undo", icon: "undo", disabled: !state.undo, run: () => editor.chain().focus().undo().run() },
+    { key: "redo", icon: "redo", disabled: !state.redo, run: () => editor.chain().focus().redo().run() },
   ];
   return (
     <div role="toolbar" aria-label={t.editor.toolbar.label} className="flex flex-wrap gap-0.5 border-b border-line px-3 py-1.5 sm:px-6">
@@ -411,7 +412,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
             onClick={tool.run}
             className={`grid size-9 place-items-center text-sm transition disabled:opacity-30 ${tool.active ? "bg-fg text-ground" : "text-fg-muted hover:bg-sunk hover:text-fg"} ${tool.className ?? ""}`}
           >
-            {tool.text}
+            {tool.icon ? <Icon name={tool.icon} /> : tool.text}
           </button>
         </span>
       ))}

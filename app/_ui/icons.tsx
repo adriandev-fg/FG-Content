@@ -13,6 +13,11 @@ const PATHS = {
   out: "M15 4h4v16h-4M10 17l5-5-5-5M15 12H3",
   chevronL: "M15 18l-6-6 6-6",
   chevronR: "M9 18l6-6-6-6",
+  undo: "M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3",
+  redo: "M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3",
+  bullets: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
+  numbers: "M10 6h10M10 12h10M10 18h10M4 4.500l1.500-.5v5M4 9h3M4 15.500c.5-1.500 3-1.300 3 .2 0 1.300-3 2-3 3.800h3",
+  quote: "M10 7H5v5h5zM10 12c0 3-1.500 4.500-4 5M19 7h-5v5h5zM19 12c0 3-1.500 4.500-4 5",
   menu: "M4 7h16M4 12h16M4 17h16",
   external: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
 } as const;

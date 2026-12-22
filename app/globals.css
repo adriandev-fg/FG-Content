@@ -4,9 +4,10 @@
    Bravio panel tokens. Defined once; never hardcode a hex inside a component.
 
    The Bravio brand book, direction 2 "Pomidor" (the /v1-1 website): white ground, black text, tomato
-   red, pink and blush, square corners, Archivo in two widths (expanded for headlines and the logo,
+   red and pink, square corners, Archivo in two widths (expanded for headlines and the logo,
    normal for text). The book's rule for dashboards: red also means error, so tomato (`brand`) is only
-   for the logo fields and the sign-in poster. Inside the panel the accent is pink with black text.
+   for the logo fields and the sign-in poster. Inside, the ground is a warm neutral and pink has one job:
+   words somebody commented on, and work that waits for the person looking at the screen.
    Green, blue and the darker `bad` red are not brand colors: status and errors only.
 
    Contrast (WCAG) on white: fg 18.3, fg-dim 6.5, good 6.4, info 7.1, bad 7.9. White on brand 4.8.
@@ -15,17 +16,17 @@
 @theme {
   --color-brand: #d9301a;
   --color-pink: #ffc9d6;
-  --color-blush: #ffe4eb;
+  --color-pink-soft: #ffe4eb;
 
   --color-ground: #ffffff;
-  --color-sunk: var(--color-blush);
+  --color-sunk: #f6f4f3;
   --color-raised: #ffffff;
 
   --color-fg: #191412;
   --color-fg-muted: #4a4442;
   --color-fg-dim: #635d5a;
 
-  --color-line: #cfcbca;
+  --color-line: #e2dedc;
   --color-line-bright: #8c8582;
 
   --color-good: #2f6b3a;
@@ -61,11 +62,13 @@ body {
   color: var(--color-fg);
   font-family: var(--font-sans);
   accent-color: var(--color-fg);
+  caret-color: var(--color-fg);
+  scrollbar-color: var(--color-line-bright) transparent;
 }
 
 ::selection {
-  background: var(--color-pink);
-  color: var(--color-fg);
+  background: var(--color-fg);
+  color: var(--color-ground);
 }
 
 :focus-visible {
@@ -133,8 +136,8 @@ select:focus-visible {
   margin-top: 0.25em;
 }
 .script-body blockquote {
-  border-left: 4px solid var(--color-pink);
-  padding-left: 1em;
+  padding-left: 1.4em;
+  font-style: italic;
   color: var(--color-fg-muted);
 }
 .script-body a {
@@ -159,7 +162,7 @@ select:focus-visible {
 
 /* Comment highlights: a marker stroke, like the client used a highlighter pen. */
 .comment-mark {
-  background: var(--color-blush);
+  background: var(--color-pink-soft);
   border-bottom: 2px solid var(--color-line-bright);
   cursor: pointer;
   transition: background-color 120ms ease;

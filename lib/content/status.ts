@@ -10,16 +10,7 @@ import type { Status } from "./types";
 /** What needs attention first. */
 export const STATUS_ORDER: readonly Status[] = ["changes_requested", "in_review", "approved", "draft", "published"];
 
-/** Tailwind classes per status (tokens from globals.css). */
-export const STATUS_TONE: Record<Status, string> = {
-  draft: "bg-raised text-fg-muted ring-1 ring-line-bright ring-inset",
-  in_review: "bg-info-soft text-info",
-  changes_requested: "bg-pink text-fg",
-  approved: "bg-good-soft text-good",
-  published: "bg-fg text-ground",
-};
-
-/** Small squares in the calendar legend. Light ones carry an outline, so they show on white. */
+/** The square mark next to a status name (tokens from globals.css). Light ones carry an outline, so they show on white. */
 export const STATUS_DOT: Record<Status, string> = {
   draft: "bg-raised ring-1 ring-line-bright ring-inset",
   in_review: "bg-info",
