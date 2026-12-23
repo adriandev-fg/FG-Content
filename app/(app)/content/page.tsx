@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { requireViewer } from "@/lib/auth";
+import { requireSection } from "@/lib/auth";
 import { listBusinesses, listContent, parseFilters } from "@/lib/data";
 import { STATUS_ORDER } from "@/lib/content/status";
 import { FORMATS, PLATFORMS } from "@/lib/content/types";
@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContentIndex({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const viewer = await requireViewer();
+  const viewer = await requireSection("social");
   const { t, locale } = await getI18n();
   const sp = await searchParams;
   const filters = parseFilters(sp);

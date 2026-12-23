@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { requireViewer } from "@/lib/auth";
+import { requireSection } from "@/lib/auth";
 import { listBusinesses, listContent } from "@/lib/data";
 import { addDays, fmtDay, isoDay, today } from "@/lib/dates";
 import { STATUS_DOT, STATUS_ORDER } from "@/lib/content/status";
@@ -19,7 +19,7 @@ const MAX_PER_DAY = 3;
 
 /** A month of publish dates. Weeks start on Monday. A grid from md up, a day-by-day list on a phone. */
 export default async function CalendarPage({ searchParams }: { searchParams: Promise<{ month?: string; business?: string }> }) {
-  const viewer = await requireViewer();
+  const viewer = await requireSection("social");
   const { t, locale } = await getI18n();
   const sp = await searchParams;
   const isAdmin = viewer.role === "admin";

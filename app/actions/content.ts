@@ -191,7 +191,7 @@ export type NewComment = { body: string; quote?: string | null; from?: number | 
  * comment hands the piece back to the team.
  */
 export async function addComment(contentId: string, input: NewComment): Promise<Result> {
-  const viewer = await actionViewer();
+  const viewer = await actionViewer(false, "social");
   if (!viewer) return fail("notAllowed");
   const item = await loadFor(viewer, contentId);
   if (!item) return fail("notAllowed");
@@ -233,7 +233,7 @@ export async function addComment(contentId: string, input: NewComment): Promise<
 }
 
 export async function replyComment(contentId: string, threadId: string, text: string): Promise<Result> {
-  const viewer = await actionViewer();
+  const viewer = await actionViewer(false, "social");
   if (!viewer || !UUID.test(threadId)) return fail("notAllowed");
   const item = await loadFor(viewer, contentId);
   if (!item) return fail("notAllowed");
@@ -275,7 +275,7 @@ export async function resolveThread(contentId: string, threadId: string, resolve
 
 /** Approve, or ask for changes with a note (saved as a comment on the whole piece). */
 export async function clientDecide(contentId: string, next: "approved" | "changes_requested", note?: string): Promise<Result> {
-  const viewer = await actionViewer();
+  const viewer = await actionViewer(false, "social");
   if (!viewer || viewer.role !== "client") return fail("notAllowed");
   const item = await loadFor(viewer, contentId);
   if (!item || !canClientSet(item.status, next)) return fail("notAllowed");

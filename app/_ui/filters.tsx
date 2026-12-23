@@ -17,6 +17,7 @@ export function Filters({ filters }: { filters: FilterDef[] }) {
     const next = new URLSearchParams(params.toString());
     if (value) next.set(name, value);
     else next.delete(name);
+    next.delete("page");
     start(() => router.replace(`${pathname}${next.size ? `?${next}` : ""}`, { scroll: false }));
   };
   const active = filters.some((f) => params.get(f.name));

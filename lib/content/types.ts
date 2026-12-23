@@ -14,6 +14,9 @@ export type Business = {
   name: string;
   assets_url: string;
   notes: string;
+  /** Which sections the client sees. Missing until migration 0003 has been run. */
+  has_social?: boolean;
+  has_ai?: boolean;
   archived_at: string | null;
   created_at: string;
 };

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireViewer } from "@/lib/auth";
+import { requireSection } from "@/lib/auth";
 import { getContent } from "@/lib/data";
 import { fmtDay } from "@/lib/dates";
 import { getI18n } from "@/lib/i18n";
@@ -11,14 +11,14 @@ import { ContentEditor } from "./editor";
 import { ContentReview } from "./review";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  const viewer = await requireViewer();
+  const viewer = await requireSection("social");
   const found = await getContent(viewer, (await params).id);
   return { title: found?.item.title ?? "Content" };
 }
 
 /** One piece. The team edits it (or previews the client's view with ?view=client); a client reviews it. */
 export default async function ContentPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ view?: string }> }) {
-  const viewer = await requireViewer();
+  const viewer = await requireSection("social");
   const { t, locale } = await getI18n();
   const found = await getContent(viewer, (await params).id);
   if (!found) notFound();

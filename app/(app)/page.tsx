@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { requireViewer } from "@/lib/auth";
 import { listContent } from "@/lib/data";
 import { addDays, fmtDay, today } from "@/lib/dates";
@@ -17,6 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** What needs someone now, and what goes out next. */
 export default async function Overview() {
   const viewer = await requireViewer();
+  if (!viewer.sections.social) redirect(viewer.sections.ai ? "/ai" : "/account");
   const { t, locale } = await getI18n();
   const rows = await listContent(viewer);
   const isAdmin = viewer.role === "admin";

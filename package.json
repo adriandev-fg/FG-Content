@@ -6,11 +6,13 @@
   "description": "Bravio panel: scripts for reels, posts and carousels (Instagram, TikTok, Facebook), reviewed and approved by clients.",
   "scripts": {
     "dev": "next dev",
+    "dev:demo": "AI_DEMO=1 DEV_SKIP_LOGIN=1 next dev -H 127.0.0.1",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "admin": "tsx --env-file-if-exists=.env scripts/create-admin.ts",
+    "seed:ai-demo": "tsx --env-file-if-exists=.env scripts/seed-ai-demo.ts",
     "seed:demo": "tsx --env-file-if-exists=.env scripts/seed-demo.ts"
   },
   "dependencies": {

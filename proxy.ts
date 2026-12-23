@@ -1,4 +1,5 @@
-import type { NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
+import { skipLogin } from "@/lib/dev-login";
 import { redirectKeepingCookies, refreshSession } from "@/lib/supabase/proxy";
 
 const LOGIN = "/login";
@@ -8,6 +9,7 @@ const LOGIN = "/login";
  * checks the user's Bravio panel profile (admin or client, and which business) on every page and action.
  */
 export async function proxy(request: NextRequest) {
+  if (skipLogin()) return request.nextUrl.pathname === LOGIN ? NextResponse.redirect(new URL("/ai", request.url)) : NextResponse.next();
   const { response, signedIn } = await refreshSession(request);
   const { pathname, search } = request.nextUrl;
   if (!signedIn && pathname !== LOGIN) {

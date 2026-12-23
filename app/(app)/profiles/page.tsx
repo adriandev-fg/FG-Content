@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { requireViewer } from "@/lib/auth";
+import { requireSection } from "@/lib/auth";
 import { growth, NETWORK_NAME, shownHandle } from "@/lib/channels/channels";
 import { listBusinesses, listChannels } from "@/lib/data";
 import { addDays, fmtDay, today } from "@/lib/dates";
@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Admin: every business's profiles in one table. Client: their own, with charts. */
 export default async function ProfilesPage() {
-  const viewer = await requireViewer();
+  const viewer = await requireSection("social");
   const { t, locale } = await getI18n();
   const isAdmin = viewer.role === "admin";
   const now = today();
