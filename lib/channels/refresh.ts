@@ -1,4 +1,5 @@
 import "server-only";
+import { DEMO_BUSINESSES } from "@/lib/ai/demo";
 import { db } from "@/lib/supabase/admin";
 import { today } from "@/lib/dates";
 import { NETWORKS, type Channel } from "./channels";
@@ -14,12 +15,12 @@ export async function saveCount(channelId: string, followers: number, source: "a
 }
 
 /**
- * Checks profiles (all, or the one just added) of businesses that aren't archived. Every check costs
+ * Checks profiles (all, or the one just added) of businesses that aren't archived or made up. Every check costs
  * money, so a profile already checked today is skipped, also when the cron fires twice. A failed check
  * keeps the last known number and notes why.
  */
 export async function refreshChannels(channelId?: string): Promise<{ updated: number; failed: number }> {
-  let q = db().from("fgc_channels").select("id, network, handle, url, checked_at, fgc_businesses!inner(archived_at)").is("fgc_businesses.archived_at", null);
+  let q = db().from("fgc_channels").select("id, network, handle, url, checked_at, fgc_businesses!inner(archived_at)").is("fgc_businesses.archived_at", null).not("business_id", "in", `(${DEMO_BUSINESSES.map((b) => b.id).join(",")})`);
   if (channelId) q = q.eq("id", channelId);
   const { data, error } = await q;
   if (error) throw new Error(`refreshChannels: ${error.message}`);

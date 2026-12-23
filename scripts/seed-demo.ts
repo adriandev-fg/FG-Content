@@ -7,7 +7,9 @@
  * Remove everything: npm run seed:demo -- --remove
  */
 import { createClient } from "@supabase/supabase-js";
+import { DEMO_BUSINESSES } from "../lib/ai/demo";
 import { buildAnchor } from "../lib/content/anchor";
+import { doc, type Block } from "./demo-doc";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.SUPABASE_SECRET_KEY;
@@ -18,25 +20,6 @@ const DEMO_SUFFIX = "(demo)";
 const PASSWORD = "abcd1234";
 
 // ---------------------------------------------------------------- helpers
-
-type Block = [kind: "h" | "p" | "li", text: string];
-
-/** A Tiptap document and its plain text, the way lib/content/doc-text.ts measures it (blocks joined by \n). */
-function doc(blocks: Block[]) {
-  const content: unknown[] = [];
-  let list: { type: string; content: unknown[] } | null = null;
-  for (const [kind, text] of blocks) {
-    const inline = text ? [{ type: "text", text }] : [];
-    if (kind === "li") {
-      if (!list) content.push((list = { type: "bulletList", content: [] }));
-      list.content.push({ type: "listItem", content: [{ type: "paragraph", content: inline }] });
-      continue;
-    }
-    list = null;
-    content.push(kind === "h" ? { type: "heading", attrs: { level: 3 }, content: inline } : { type: "paragraph", content: inline });
-  }
-  return { body: { type: "doc", content }, body_text: blocks.map(([, text]) => text).join("\n") };
-}
 
 function today(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Warsaw" }).format(new Date());
@@ -72,7 +55,9 @@ async function login(email: string): Promise<string> {
 
 // ---------------------------------------------------------------- start clean
 
-const { data: old } = await db.from("fgc_businesses").select("id, name").like("name", `%${DEMO_SUFFIX}`);
+const { data: old } = await db.from("fgc_businesses").select("id, name").like("name", `%${DEMO_SUFFIX}`)
+  // The AI demo has its own script.
+  .not("id", "in", `(${DEMO_BUSINESSES.map((b) => b.id).join(",")})`);
 if (old?.length) {
   await db.from("fgc_businesses").delete().in("id", old.map((b) => b.id));
   console.log(`Removed ${old.length} old demo businesses (and their content, comments and logins' access).`);

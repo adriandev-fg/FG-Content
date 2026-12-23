@@ -27,7 +27,7 @@ Next.js 16 (App Router, `proxy.ts` instead of middleware) + Supabase (auth + Pos
   - Conversations come in at `/api/ai/webhook` (needs `AI_WEBHOOK_SECRET`; ElevenLabs signs with `ELEVENLABS_WEBHOOK_SECRET`). `lib/ai/ingest.ts` reads three shapes: VAPI end-of-call-report, ElevenLabs post_call_transcription, and our own JSON for n8n. The agent's `external_id` decides the business, never the payload. Keep only named fields: a VAPI report contains the agent's prompt.
   - Reads go through `lib/ai/data.ts` (scopes by viewer), storage is `lib/ai/store.ts`. Recordings only through `/api/ai/recording/[id]`; never put `recording_url` in a page.
   - `needs_reason` = a person has to step in ("Do Ciebie" for the client); cleared by `handled_at`, reopened when the customer writes again.
-  - `npm run seed:ai-demo` puts the made-up salon and garage in the database (`-- --remove` takes them out).
+  - `npm run seed:ai-demo` puts the made-up salon (Social media and AI) and garage (AI) in the database; the daily follower count skips them (`-- --remove` takes them out).
   - `npm run dev:demo` shows the section with made-up data from memory (`lib/ai/demo.ts`); it is off in production. It also skips the login (`lib/dev-login.ts`: first admin, development only, this computer only); everything outside the AI section is still the real database.
 - Statuses (`lib/content/status.ts`, tested): draft (team only) → in_review → approved → published, with changes_requested whenever the client comments or asks for changes. New text on an approved piece sends it back to the client.
 - Content templates per format (Hook / Script / Caption / Hashtags, carousel slides...) live in the copy files (`templates`).
