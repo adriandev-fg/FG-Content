@@ -4,6 +4,7 @@ import { fill, localeTag, type Locale } from "@/lib/i18n/config";
 import type { Dict } from "@/lib/i18n/en";
 import { Icon } from "../icons";
 import { FollowerChart } from "./chart";
+import { NetworkLogo } from "./network-logo";
 import { ChannelTools } from "./forms";
 
 export const fmtCount = (v: number | null, locale: Locale) => (v === null ? "-" : new Intl.NumberFormat(localeTag(locale)).format(v));
@@ -26,8 +27,11 @@ export function ChannelBoard({ rows, t, locale, team }: { rows: { channel: Chann
         const problem = c.last_error ? t.profiles.problems[c.last_error] : null;
         return (
           <section key={c.id} className="grid content-start gap-5 border-t border-fg pt-4">
-            <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h2 className="font-display text-lg">{NETWORK_NAME[c.network]}</h2>
+            <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+              <h2 className="flex items-center gap-2.5 font-display text-lg">
+                <NetworkLogo network={c.network} size={24} />
+                {NETWORK_NAME[c.network]}
+              </h2>
               <a href={c.url} target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center gap-1.5 text-sm font-semibold break-all text-fg-muted underline-offset-4 hover:text-fg hover:underline">
                 {shownHandle(c)} <Icon name="external" size={14} />
               </a>

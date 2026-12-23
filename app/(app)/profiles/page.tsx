@@ -7,6 +7,7 @@ import { addDays, fmtDay, today } from "@/lib/dates";
 import { getI18n } from "@/lib/i18n";
 import { Change, ChannelBoard, fmtCount } from "@/app/_ui/channels/board";
 import { AddChannelForm } from "@/app/_ui/channels/forms";
+import { NetworkLogo } from "@/app/_ui/channels/network-logo";
 import { EmptyState, PageHeader } from "@/app/_ui/ui";
 
 /** Adding a profile waits for its first count (up to two and a half minutes at worst). */
@@ -71,14 +72,19 @@ export default async function ProfilesPage() {
                       return (
                         <tr key={c.id}>
                           <td className="py-3 pr-3">
-                            <a href={c.url} target="_blank" rel="noreferrer" className="block truncate font-semibold underline-offset-4 hover:underline">
-                              {NETWORK_NAME[c.network]}
-                            </a>
-                            <span className="block truncate text-[13px] text-fg-dim">
-                              {shownHandle(c)}
-                              {c.counted_on && c.counted_on !== now && ` · ${fmtDay(c.counted_on, locale, { day: "numeric", month: "short" })}`}
-                            </span>
-                            {c.last_error && <span className="mt-1 block text-[13px] text-fg-muted">{t.profiles.problems[c.last_error]}</span>}
+                            <div className="flex items-center gap-3">
+                              <NetworkLogo network={c.network} size={22} />
+                              <div className="min-w-0">
+                                <a href={c.url} target="_blank" rel="noreferrer" className="block truncate font-semibold underline-offset-4 hover:underline">
+                                  {NETWORK_NAME[c.network]}
+                                </a>
+                                <span className="block truncate text-[13px] text-fg-dim">
+                                  {shownHandle(c)}
+                                  {c.counted_on && c.counted_on !== now && ` · ${fmtDay(c.counted_on, locale, { day: "numeric", month: "short" })}`}
+                                </span>
+                                {c.last_error && <span className="mt-1 block text-[13px] text-fg-muted">{t.profiles.problems[c.last_error]}</span>}
+                              </div>
+                            </div>
                           </td>
                           <td className="py-3 text-right text-[15px] font-bold">{fmtCount(c.followers, locale)}</td>
                           <td className="py-3 text-right font-semibold">
